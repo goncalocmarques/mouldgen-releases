@@ -14,8 +14,8 @@
   }
 
   const userOS = detectOS();
-  const MAC_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.13-1.94 1-3.08-.97.04-2.14.65-2.83 1.46-.61.71-1.15 1.86-1.01 2.96 1.08.08 2.17-.53 2.84-1.34z"/></svg>`;
-  const WIN_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.3L21 2.8v8.7h-9.5V4.2ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21v8.7l-9.5-1.4v-7.3Z"/></svg>`;
+  const MAC_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.13-1.94 1-3.08-.97.04-2.14.65-2.83 1.46-.61.71-1.15 1.86-1.01 2.96 1.08.08 2.17-.53 2.84-1.34z"/></svg>`;
+  const WIN_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.3L21 2.8v8.7h-9.5V4.2ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21v8.7l-9.5-1.4v-7.3Z"/></svg>`;
 
   function applyOSDefaults() {
     const heroIcon = document.getElementById("hero-os-icon");
@@ -23,38 +23,29 @@
     const heroMeta = document.getElementById("hero-primary-meta");
     const altBtn = document.getElementById("hero-alt-btn");
     const altLabel = document.getElementById("hero-alt-label");
+    const macBtn = document.getElementById("mac-download-btn");
+    const winBtn = document.getElementById("win-download-btn");
 
     if (userOS === "windows") {
       heroIcon.innerHTML = WIN_SVG;
-      heroLabel.textContent = "Descarregar para Windows";
-      heroMeta.textContent = "Windows 10/11";
-      altLabel.textContent = "Também disponível para macOS";
+      heroLabel.textContent = "Download for Windows";
+      heroMeta.textContent = "Windows x64";
+      altLabel.textContent = "macOS Apple Silicon installer";
       altBtn.href = "#card-macos";
       document.getElementById("card-windows")?.classList.add("recommended");
       document.getElementById("rec-windows")?.classList.remove("hidden");
+      winBtn?.classList.replace("btn-outline", "btn-solid");
+      macBtn?.classList.replace("btn-solid", "btn-outline");
     } else {
       heroIcon.innerHTML = MAC_SVG;
-      heroLabel.textContent = "Descarregar para macOS";
+      heroLabel.textContent = "Download for macOS";
       heroMeta.textContent = "Apple Silicon";
-      altLabel.textContent = "Também disponível para Windows";
+      altLabel.textContent = "Windows x64 installer";
       altBtn.href = "#card-windows";
       document.getElementById("card-macos")?.classList.add("recommended");
       document.getElementById("rec-macos")?.classList.remove("hidden");
     }
   }
-
-  // ---------- Subtle Magnetic Pull on Primary CTAs ----------
-  document.querySelectorAll("[data-magnetic]").forEach((btn) => {
-    btn.addEventListener("pointermove", (e) => {
-      const r = btn.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width / 2)) * 0.12;
-      const dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
-      btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-    });
-    btn.addEventListener("pointerleave", () => {
-      btn.style.transform = "";
-    });
-  });
 
   // ---------- Scroll Reveal ----------
   const revealObs = new IntersectionObserver((entries) => {
@@ -63,8 +54,107 @@
       entry.target.classList.add("in");
       revealObs.unobserve(entry.target);
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.08 });
   document.querySelectorAll(".reveal-up").forEach((el) => revealObs.observe(el));
+
+  // ---------- Quantified Topological Lightening Estimator ----------
+  function initSavingsPanel() {
+    // Grounded in real moldgen ASA compression-mould measurements:
+    // 5 perimeters, 75% infill -> 0.872 g/cm³ ASA mass, 0.0283 h/cm³ at 0.10 mm layer height (0.01415 h/cm³ at 0.20 mm).
+    const BENCHMARKS = {
+      small: {
+        solidVol: 1420,
+        removedVol: 195,
+        cadRange: "~2.5 h → 2 min",
+        note: "Estimated for a 2-piece brake lever mould (~28 cm³ part, ASA 5 perimeters, 75% infill).",
+      },
+      medium: {
+        solidVol: 3980,
+        removedVol: 485,
+        cadRange: "~4.5 h → 3 min",
+        note: "Estimated for a 4-piece mirror housing mould (~74 cm³ part, ASA 5 perimeters, 75% infill).",
+      },
+      large: {
+        solidVol: 10168,
+        removedVol: 967,
+        cadRange: "~8 h → 4 min",
+        note: "Measured on an 8-piece large composite compression mould (625 cm³ part, 256 mm build plate, ASA 5 perimeters, 75% infill).",
+      },
+    };
+
+    let scale = "large";
+    let layer = "0.10";
+
+    const scaleBtns = Array.from(document.querySelectorAll("#scale-group .seg-btn"));
+    const layerBtns = Array.from(document.querySelectorAll("#layer-group .seg-btn"));
+
+    const elVol = document.getElementById("sav-vol");
+    const elVolNote = document.getElementById("sav-vol-note");
+    const elGrams = document.getElementById("sav-grams");
+    const elSpools = document.getElementById("sav-spools");
+    const elHours = document.getElementById("sav-hours");
+    const elHoursNote = document.getElementById("sav-hours-note");
+    const elCad = document.getElementById("sav-cad");
+    const elSolidTxt = document.getElementById("cmp-solid-txt");
+    const elOptTxt = document.getElementById("cmp-opt-txt");
+    const elOptBar = document.getElementById("cmp-opt-bar");
+    const elSavedBar = document.getElementById("cmp-saved-bar");
+    const elFootnote = document.getElementById("sav-footnote");
+
+    function render() {
+      const b = BENCHMARKS[scale];
+      const density = 0.872; // g/cm³ effective ASA at 5 walls + 75% infill
+      const hoursPerCm3 = layer === "0.10" ? 0.0283 : 0.01415;
+
+      const optVol = b.solidVol - b.removedVol;
+      const pctSaved = (b.removedVol / b.solidVol) * 100;
+
+      const solidGrams = Math.round(b.solidVol * density);
+      const savedGrams = Math.round(b.removedVol * density);
+      const optGrams = solidGrams - savedGrams;
+
+      const solidHours = b.solidVol * hoursPerCm3;
+      const savedHours = b.removedVol * hoursPerCm3;
+      const optHours = solidHours - savedHours;
+
+      const metersSaved = Math.round(savedGrams * 0.3886); // ASA 1.75 mm ~388.6 m/kg
+      const spoolsSaved = (savedGrams / 1000).toFixed(2);
+
+      elVol.textContent = `−${b.removedVol.toLocaleString("en-US")} cm³`;
+      elVolNote.textContent = `${pctSaved.toFixed(1)}% of solid mould bulk removed`;
+      elGrams.textContent = `−${savedGrams.toLocaleString("en-US")} g`;
+      elSpools.textContent = `~${spoolsSaved} spools saved (~${metersSaved} m ASA)`;
+      elHours.textContent = `−${savedHours.toFixed(1)} h`;
+      elHoursNote.textContent = savedHours >= 24
+        ? `${(savedHours / 24).toFixed(1)} full printer days saved per mould`
+        : `Saved at ${layer} mm layer height`;
+      elCad.textContent = b.cadRange;
+
+      elSolidTxt.textContent = `${solidGrams.toLocaleString("en-US")} g · ${solidHours.toFixed(1)} h`;
+      elOptTxt.textContent = `${optGrams.toLocaleString("en-US")} g · ${optHours.toFixed(1)} h`;
+      elOptBar.style.width = `${(100 - pctSaved).toFixed(1)}%`;
+      elSavedBar.style.width = `${pctSaved.toFixed(1)}%`;
+      elFootnote.textContent = b.note;
+    }
+
+    scaleBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        scale = btn.dataset.scale;
+        scaleBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+
+    layerBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        layer = btn.dataset.layer;
+        layerBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+
+    render();
+  }
 
   // ---------- Interactive Section Cutaway Wipe ----------
   function initCutaway() {
@@ -76,11 +166,11 @@
     if (!range || !overlay || !handle) return;
 
     function setSplit(pct) {
-      const clamped = Math.max(6, Math.min(94, pct));
+      const clamped = Math.max(8, Math.min(92, pct));
       overlay.style.clipPath = `inset(0 ${(100 - clamped).toFixed(2)}% 0 0)`;
       handle.style.left = `${clamped.toFixed(2)}%`;
       range.value = String(Math.round(clamped));
-      if (readout) readout.textContent = `PLANO DE CORTE · ${Math.round(clamped)}%`;
+      if (readout) readout.textContent = `SECTION PLANE · ${Math.round(clamped)}%`;
     }
 
     let userInteracted = false;
@@ -89,16 +179,15 @@
       setSplit(Number(range.value));
     });
 
-    // Gentle one-time reveal sweep so visitors immediately notice the draggable plane
     const obs = new IntersectionObserver((entries) => {
       if (!entries[0].isIntersecting || userInteracted) return;
       obs.disconnect();
       const start = performance.now();
-      const dur = 1600;
+      const dur = 1500;
       function sweep(now) {
         if (userInteracted) return;
         const p = Math.min(1, (now - start) / dur);
-        const val = 52 + Math.sin(p * Math.PI * 2) * 18 * (1 - p * 0.45);
+        const val = 52 + Math.sin(p * Math.PI * 2) * 14 * (1 - p * 0.45);
         setSplit(val);
         if (p < 1) requestAnimationFrame(sweep);
         else setSplit(50);
@@ -109,63 +198,35 @@
     setSplit(52);
   }
 
-  // ---------- Live Carbon & Resin Recipe Calculator (Exact moldgen Physics) ----------
+  // ---------- Forged Carbon Recipe Calculator (Chopped Carbon + Epoxy Resin Only) ----------
   function initRecipeCalculator() {
     const volSlider = document.getElementById("vol-slider");
-    const towSlider = document.getElementById("tow-slider");
     const volOut = document.getElementById("vol-out");
-    const towOut = document.getElementById("tow-out");
     const presets = Array.from(document.querySelectorAll(".preset-btn"));
 
     const roMass = document.getElementById("ro-mass");
-    const valChopped = document.getElementById("val-chopped");
-    const valTow = document.getElementById("val-tow");
-    const valTowM = document.getElementById("val-tow-m");
+    const valFibre = document.getElementById("val-fibre");
     const valResinMix = document.getElementById("val-resin-mix");
     const valResinPart = document.getElementById("val-resin-part");
-
-    const barChopped = document.getElementById("bar-chopped");
-    const barTow = document.getElementById("bar-tow");
-    const barResin = document.getElementById("bar-resin");
-
-    if (!volSlider || !towSlider) return;
+    const valPartMass = document.getElementById("val-part-mass");
+    if (!volSlider) return;
 
     function update() {
       const vol = Number(volSlider.value);
-      const towPct = Number(towSlider.value) / 100;
-
-      // Exact moldgen recipe constants (verified against `moldgen recipe --volume 50`)
       const partMass = vol * 1.40;
-      const totalFibre = partMass * 0.60;
+      const choppedFibre = partMass * 0.60;
       const resinPart = partMass * 0.40;
       const resinMix = resinPart * 1.875 + 5.0;
-      const towMass = totalFibre * towPct;
-      const choppedMass = totalFibre - towMass;
-      const towMeters = towMass * 1.25; // 12.6 g -> 15.75 m
 
       volOut.textContent = `${vol} cm³`;
-      towOut.textContent = `${Math.round(towPct * 100)}%`;
-
-      roMass.textContent = `PESO ESTIMADO: ${partMass.toFixed(1)} g`;
-      valChopped.textContent = `${choppedMass.toFixed(1)} g`;
-      valTow.textContent = `${towMass.toFixed(1)} g`;
-      valTowM.textContent = towMass > 0 ? `${towMeters.toFixed(1)} m de reforço` : "Apenas fibra picada";
+      roMass.textContent = `EST. PART MASS: ${partMass.toFixed(1)} g`;
+      valFibre.textContent = `${choppedFibre.toFixed(1)} g`;
       valResinMix.textContent = `${resinMix.toFixed(1)} g`;
       valResinPart.textContent = `${resinPart.toFixed(1)} g`;
-
-      const chopShare = (choppedMass / partMass) * 100;
-      const towShare = (towMass / partMass) * 100;
-      const resShare = (resinPart / partMass) * 100;
-      barChopped.style.width = `${chopShare.toFixed(1)}%`;
-      barTow.style.width = `${towShare.toFixed(1)}%`;
-      barResin.style.width = `${resShare.toFixed(1)}%`;
+      valPartMass.textContent = `${partMass.toFixed(1)} g`;
     }
 
     volSlider.addEventListener("input", () => {
-      presets.forEach((b) => b.classList.remove("active"));
-      update();
-    });
-    towSlider.addEventListener("input", () => {
       presets.forEach((b) => b.classList.remove("active"));
       update();
     });
@@ -175,7 +236,6 @@
         presets.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         volSlider.value = btn.dataset.vol;
-        towSlider.value = btn.dataset.tow;
         update();
       });
     });
@@ -199,9 +259,9 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const rel = await res.json();
 
-      const tag = rel.tag_name || "v0.2";
+      const tag = rel.tag_name || "v0.2.1";
       const pubDate = rel.published_at
-        ? new Date(rel.published_at).toLocaleDateString("pt-PT", { day: "2-digit", month: "short", year: "numeric" })
+        ? new Date(rel.published_at).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
         : "";
       const assets = Array.isArray(rel.assets) ? rel.assets : [];
 
@@ -209,7 +269,7 @@
       const winExe = assets.find((a) => a.name.includes("Windows") && a.name.endsWith("Setup.exe"));
 
       if (navVer) navVer.textContent = tag;
-      if (summary) summary.textContent = `Versão ${tag}${pubDate ? ` (${pubDate})` : ""} — pronta a instalar em macOS e Windows.`;
+      if (summary) summary.textContent = `Release ${tag}${pubDate ? ` (${pubDate})` : ""} — ready to install on macOS and Windows.`;
 
       if (macDmg) {
         document.getElementById("mac-filename").textContent = macDmg.name;
@@ -243,7 +303,7 @@
     }
   }
 
-  // ---------- 3D Sculpted Motorsport Steering-Wheel & Press Mould Engine ----------
+  // ---------- Sober Industrial 3D Bellcrank & Press Mould Engine ----------
   function initPressCanvas() {
     const canvas = document.getElementById("press-canvas");
     if (!canvas) return;
@@ -258,14 +318,14 @@
     const phaseBtns = Array.from(document.querySelectorAll(".phase-btn"));
 
     const PHASE_NAMES = [
-      "01 · CARREGAR FIBRA",
-      "02 · FECHO & APERTO M5",
-      "03 · PRENSA & RESPIROS",
-      "04 · DESMOLDAGEM",
+      "01 · LOAD FIBRE",
+      "02 · CLOSE & CLAMP",
+      "03 · PRESS & BLEED",
+      "04 · DEMOULD",
     ];
     const PHASE_TARGETS = [0.10, 0.38, 0.62, 0.88];
 
-    let w = 620, h = 410, dpr = 1;
+    let w = 600, h = 396, dpr = 1;
     function resize() {
       const rect = canvas.getBoundingClientRect();
       dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -285,19 +345,18 @@
     let lastX = 0, lastY = 0;
 
     let playing = true;
-    let timeline = 0.84; // 0..1 continuous press cycle
+    let timeline = 0.88;
     let seekTarget = null;
 
-    // Seed deterministic chopped carbon-fibre flakes
     const flakes = Array.from({ length: 34 }, (_, i) => {
       const a = (i * 2.39996) % (Math.PI * 2);
-      const r = 0.25 + ((i * 37) % 100) / 155;
+      const r = 0.24 + ((i * 37) % 100) / 155;
       return {
-        x: Math.cos(a) * r * 1.15,
-        y: Math.sin(a) * r * 0.68,
+        x: Math.cos(a) * r * 1.12,
+        y: Math.sin(a) * r * 0.66,
         z0: 0.45 + ((i * 53) % 100) / 110,
         rot: a,
-        size: 0.065 + (i % 4) * 0.014,
+        size: 0.062 + (i % 4) * 0.013,
       };
     });
 
@@ -359,7 +418,6 @@
       if (playIco) playIco.textContent = playing ? "⏸" : "▶";
     }
 
-    // ---------- Smooth 3D Mesh Builders (Lighting + Specular) ----------
     const LIGHT = normalize([0.45, 0.55, 0.85]);
 
     function normalize(v) {
@@ -371,7 +429,7 @@
       const ndotl = Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
       const ambient = 0.34;
       const diff = ambient + (1 - ambient) * ndotl;
-      const spec = specPower > 0 ? Math.pow(Math.max(0, ndotl), specPower) * 48 : 0;
+      const spec = specPower > 0 ? Math.pow(Math.max(0, ndotl), specPower) * 44 : 0;
       const r = Math.min(255, Math.round(rgb[0] * diff + spec));
       const g = Math.min(255, Math.round(rgb[1] * diff + spec));
       const b = Math.min(255, Math.round(rgb[2] * diff + spec));
@@ -385,7 +443,6 @@
       list.push({ v: [v0, v1, v2, v3], n, rgb, stroke, spec });
     }
 
-    // Extruded rounded-rectangle slab (chamfered industrial mould block)
     function addRoundedPrism(list, cx, cy, z0, z1, sx, sy, r, segs, rgb, stroke) {
       const hx = sx / 2 - r;
       const hy = sy / 2 - r;
@@ -408,7 +465,6 @@
         const b = ring[(i + 1) % m];
         pushQuad(list, [a[0], a[1], z0], [b[0], b[1], z0], [b[0], b[1], z1], [a[0], a[1], z1], rgb, stroke, 10);
       }
-      // Top & bottom cap via fan quads from center
       const topCenter = [cx, cy, z1];
       const botCenter = [cx, cy, z0];
       for (let i = 0; i < m; i += 2) {
@@ -420,7 +476,6 @@
       }
     }
 
-    // Cylinder along X axis (for sliding M5 tie rods & DIN 9021 washers)
     function addCylX(list, x0, x1, cy, cz, rad, segs, rgb, stroke) {
       for (let i = 0; i < segs; i++) {
         const a0 = (i / segs) * Math.PI * 2;
@@ -431,58 +486,75 @@
       }
     }
 
-    // Sculpted GT Motorsport Steering Wheel (curved oval-D rim + hub + spokes)
-    function addSteeringWheel(list, cz) {
-      const wheelRgb = [46, 50, 58];
-      const rimStroke = "rgba(227, 83, 15, 0.55)";
-      const segs = 28;
-      const rx = 0.88, ry = 0.56;
-      const tubeR = 0.088;
-      const ringSegs = 8;
-
-      function rimPoint(t) {
-        const a = t * Math.PI * 2;
-        // Flat-bottom GT motorsport D-shape curve
-        const x = Math.cos(a) * rx;
-        let y = Math.sin(a) * ry;
-        if (y < -0.34) y = -0.34 - (y + 0.34) * 0.25;
-        return [x, y];
-      }
-
-      const frames = [];
+    function addCylZ(list, cx, cy, z0, z1, rad, segs, rgb, stroke) {
+      const ring = [];
       for (let i = 0; i < segs; i++) {
-        const p = rimPoint(i / segs);
-        const pn = rimPoint(((i + 1) % segs) / segs);
-        const tx = pn[0] - p[0], ty = pn[1] - p[1];
-        const len = Math.hypot(tx, ty) || 1;
-        // Outward normal in XY
-        const nx = ty / len, ny = -tx / len;
-        // Thicker ergonomic grips at 3 and 9 o'clock
-        const gripBoost = 1 + 0.32 * Math.pow(Math.abs(p[0] / rx), 3);
-        const ring = [];
-        for (let j = 0; j < ringSegs; j++) {
-          const b = (j / ringSegs) * Math.PI * 2;
-          const dr = Math.cos(b) * tubeR * gripBoost;
-          const dz = Math.sin(b) * tubeR * 0.82;
-          ring.push([p[0] + nx * dr, p[1] + ny * dr, cz + dz]);
-        }
-        frames.push(ring);
+        const a = (i / segs) * Math.PI * 2;
+        ring.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]);
       }
-
       for (let i = 0; i < segs; i++) {
-        const rA = frames[i];
-        const rB = frames[(i + 1) % segs];
-        for (let j = 0; j < ringSegs; j++) {
-          const jn = (j + 1) % ringSegs;
-          pushQuad(list, rA[j], rB[j], rB[jn], rA[jn], wheelRgb, j % 4 === 0 ? rimStroke : null, 24);
-        }
+        const a = ring[i];
+        const b = ring[(i + 1) % segs];
+        pushQuad(list, [a[0], a[1], z0], [b[0], b[1], z0], [b[0], b[1], z1], [a[0], a[1], z1], rgb, stroke, 22);
       }
+      const topC = [cx, cy, z1];
+      const botC = [cx, cy, z0];
+      for (let i = 0; i < segs; i += 2) {
+        const p0 = ring[i];
+        const p1 = ring[(i + 1) % segs];
+        const p2 = ring[(i + 2) % segs];
+        pushQuad(list, topC, [p0[0], p0[1], z1], [p1[0], p1[1], z1], [p2[0], p2[1], z1], rgb, null, 14);
+        pushQuad(list, botC, [p2[0], p2[1], z0], [p1[0], p1[1], z0], [p0[0], p0[1], z0], rgb, null, 0);
+      }
+    }
 
-      // Central hub & horizontal spokes
-      addRoundedPrism(list, 0, -0.02, cz - 0.065, cz + 0.075, 0.56, 0.42, 0.14, 3, [38, 41, 48], rimStroke);
-      addRoundedPrism(list, -0.52, -0.02, cz - 0.045, cz + 0.045, 0.52, 0.15, 0.04, 2, [42, 46, 54], null);
-      addRoundedPrism(list, 0.52, -0.02, cz - 0.045, cz + 0.045, 0.52, 0.15, 0.04, 2, [42, 46, 54], null);
-      addRoundedPrism(list, 0, -0.24, cz - 0.045, cz + 0.045, 0.18, 0.34, 0.04, 2, [42, 46, 54], null);
+    function addAngledBar(list, x0, y0, x1, y1, width, z0, z1, rgb, stroke) {
+      const dx = x1 - x0, dy = y1 - y0;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = (-dy / len) * (width / 2);
+      const ny = (dx / len) * (width / 2);
+      const ring = [
+        [x0 - nx, y0 - ny],
+        [x1 - nx, y1 - ny],
+        [x1 + nx, y1 + ny],
+        [x0 + nx, y0 + ny],
+      ];
+      for (let i = 0; i < 4; i++) {
+        const a = ring[i], b = ring[(i + 1) % 4];
+        pushQuad(list, [a[0], a[1], z0], [b[0], b[1], z0], [b[0], b[1], z1], [a[0], a[1], z1], rgb, stroke, 16);
+      }
+      pushQuad(list, [ring[0][0], ring[0][1], z1], [ring[1][0], ring[1][1], z1], [ring[2][0], ring[2][1], z1], [ring[3][0], ring[3][1], z1], rgb, stroke, 22);
+      pushQuad(list, [ring[3][0], ring[3][1], z0], [ring[2][0], ring[2][1], z0], [ring[1][0], ring[1][1], z0], [ring[0][0], ring[0][1], z0], rgb, null, 0);
+    }
+
+    // Forged-carbon 3-pivot suspension bellcrank (rocker arm)
+    function addBellcrank(list, cz) {
+      const carbonRgb = [36, 39, 45];
+      const webRgb = [28, 31, 36];
+      const collarRgb = [54, 58, 66];
+      const edge = "rgba(218, 222, 230, 0.28)";
+
+      const pA = [-0.74, -0.24]; // chassis pivot
+      const pB = [0.74, -0.24];  // pushrod clevis
+      const pC = [0.02, 0.44];   // damper mount
+
+      // Sculpted structural forged-carbon arms connecting the three pivots
+      addAngledBar(list, pA[0], pA[1], pB[0], pB[1], 0.26, cz - 0.065, cz + 0.065, carbonRgb, edge);
+      addAngledBar(list, pA[0], pA[1], pC[0], pC[1], 0.24, cz - 0.065, cz + 0.065, carbonRgb, edge);
+      addAngledBar(list, pB[0], pB[1], pC[0], pC[1], 0.24, cz - 0.065, cz + 0.065, carbonRgb, edge);
+
+      // Recessed inner triangular stiffener web
+      addRoundedPrism(list, 0.0, 0.02, cz - 0.038, cz + 0.038, 0.62, 0.40, 0.14, 2, webRgb, null);
+
+      // Three bearing bosses + subtle metallic bearing collars
+      addCylZ(list, pA[0], pA[1], cz - 0.095, cz + 0.095, 0.20, 12, carbonRgb, edge);
+      addCylZ(list, pA[0], pA[1], cz + 0.095, cz + 0.108, 0.10, 10, collarRgb, null);
+
+      addCylZ(list, pB[0], pB[1], cz - 0.09, cz + 0.09, 0.18, 12, carbonRgb, edge);
+      addCylZ(list, pB[0], pB[1], cz + 0.09, cz + 0.102, 0.09, 10, collarRgb, null);
+
+      addCylZ(list, pC[0], pC[1], cz - 0.09, cz + 0.09, 0.18, 12, carbonRgb, edge);
+      addCylZ(list, pC[0], pC[1], cz + 0.09, cz + 0.102, 0.09, 10, collarRgb, null);
     }
 
     function project(pt) {
@@ -510,11 +582,11 @@
 
       if (!dragging) {
         velYaw *= 0.92;
-        yaw += velYaw + dt * 0.18;
+        yaw += velYaw + dt * 0.15;
       }
 
       if (playing) {
-        timeline = (timeline + dt * 0.075) % 1;
+        timeline = (timeline + dt * 0.068) % 1;
         syncControls();
       } else if (seekTarget !== null) {
         const diff = seekTarget - timeline;
@@ -526,7 +598,6 @@
         syncControls();
       }
 
-      // Compute mechanical kinematics from timeline (0..1)
       let pistonZ = 0.88;
       let splitGap = 0.22;
       let rodOffset = 0.52;
@@ -535,7 +606,6 @@
       let bleedFlow = 0;
 
       if (timeline < 0.25) {
-        // 01: Load chopped carbon flakes into open lower cavity
         const u = timeline / 0.25;
         flakeDrop = easeInOut(u);
         pistonZ = 0.94;
@@ -543,14 +613,12 @@
         rodOffset = 0.54;
         partZ = -0.16;
       } else if (timeline < 0.50) {
-        // 02: Pistons descend & M5 tie rods slide in with DIN 9021 washers
         const u = easeInOut((timeline - 0.25) / 0.25);
         pistonZ = 0.94 - u * 0.76;
         splitGap = 0.24 * (1 - u);
         rodOffset = 0.54 * (1 - u);
         partZ = -0.12;
       } else if (timeline < 0.74) {
-        // 03: Clamped under press — resin beads squeeze out radial & vertical vents
         const u = (timeline - 0.50) / 0.24;
         pistonZ = 0.18 - Math.sin(u * Math.PI) * 0.04;
         splitGap = 0;
@@ -558,7 +626,6 @@
         partZ = -0.12;
         bleedFlow = Math.sin(u * Math.PI);
       } else {
-        // 04: Rods retract, pistons lift & split, cured forged-carbon wheel rises cleanly
         const u = easeInOut((timeline - 0.74) / 0.26);
         rodOffset = u * 0.54;
         pistonZ = 0.18 + u * 0.76;
@@ -568,7 +635,7 @@
 
       ctx.clearRect(0, 0, w, h);
 
-      // Soft studio contact shadow underneath mould
+      // Soft contact shadow
       const shCenter = project([0, 0, -0.58]);
       const grad = ctx.createRadialGradient(shCenter[0], shCenter[1], 10, shCenter[0], shCenter[1], Math.min(w, h) * 0.42);
       grad.addColorStop(0, "rgba(0,0,0,0.62)");
@@ -580,42 +647,36 @@
 
       const quads = [];
 
-      // 1. Lower Split Mould Housing (left & right chamfered halves)
-      const lowerRgb = [42, 118, 90];
-      const lowerEdge = "rgba(130, 224, 184, 0.22)";
+      // Sober monochrome anodized/graphite industrial materials
+      const lowerEdge = "rgba(255, 255, 255, 0.12)";
       const lowerSplit = splitGap * 0.25;
-      addRoundedPrism(quads, -0.64 - lowerSplit, 0, -0.52, -0.04, 1.24, 1.56, 0.12, 3, lowerRgb, lowerEdge);
-      addRoundedPrism(quads, 0.64 + lowerSplit, 0, -0.52, -0.04, 1.24, 1.56, 0.12, 3, [36, 104, 79], lowerEdge);
+      addRoundedPrism(quads, -0.64 - lowerSplit, 0, -0.52, -0.04, 1.24, 1.56, 0.12, 3, [68, 73, 82], lowerEdge);
+      addRoundedPrism(quads, 0.64 + lowerSplit, 0, -0.52, -0.04, 1.24, 1.56, 0.12, 3, [58, 63, 72], lowerEdge);
 
-      // 2. Sliding M5 Tie Rods + Wide DIN 9021 Washers (front & back corners)
-      const steelRgb = [176, 182, 194];
-      const washerRgb = [227, 83, 15];
+      // Brushed steel M5 tie rods + subtle copper-orange washers
+      const steelRgb = [176, 182, 192];
+      const washerRgb = [196, 86, 28];
       for (const sy of [-0.58, 0.58]) {
         const rodLen = 2.68;
         const shift = rodOffset * 0.65;
-        addCylX(quads, -rodLen / 2 - shift, -1.26 - shift, sy, -0.28, 0.038, 6, steelRgb, null);
-        addCylX(quads, 1.26 + shift, rodLen / 2 + shift, sy, -0.28, 0.038, 6, steelRgb, null);
-        // Wide washers seating against walls
-        addCylX(quads, -1.32 - shift, -1.26 - shift, sy, -0.28, 0.095, 8, washerRgb, null);
-        addCylX(quads, 1.26 + shift, 1.32 + shift, sy, -0.28, 0.095, 8, washerRgb, null);
+        addCylX(quads, -rodLen / 2 - shift, -1.26 - shift, sy, -0.28, 0.036, 6, steelRgb, null);
+        addCylX(quads, 1.26 + shift, rodLen / 2 + shift, sy, -0.28, 0.036, 6, steelRgb, null);
+        addCylX(quads, -1.32 - shift, -1.26 - shift, sy, -0.28, 0.092, 8, washerRgb, null);
+        addCylX(quads, 1.26 + shift, 1.32 + shift, sy, -0.28, 0.092, 8, washerRgb, null);
       }
 
-      // 3. Sculpted Forged Carbon Steering Wheel (or falling carbon flakes in Phase 01)
       if (timeline >= 0.20) {
-        addSteeringWheel(quads, partZ);
+        addBellcrank(quads, partZ);
       }
 
-      // 4. Split Upper Compression Pistons (chamfered plates + lower plungers)
-      const pARgb = [70, 122, 206];
-      const pBRgb = [212, 108, 36];
-      const pEdge = "rgba(255, 255, 255, 0.18)";
-      addRoundedPrism(quads, -0.56 - splitGap * 0.5, 0, pistonZ, pistonZ + 0.20, 1.08, 1.36, 0.10, 3, pARgb, pEdge);
-      addRoundedPrism(quads, -0.46 - splitGap * 0.5, 0, pistonZ - 0.18, pistonZ, 0.78, 0.88, 0.08, 2, [55, 98, 172], null);
+      // Matte silver-aluminium & dark slate split upper pistons
+      const pEdge = "rgba(255, 255, 255, 0.16)";
+      addRoundedPrism(quads, -0.56 - splitGap * 0.5, 0, pistonZ, pistonZ + 0.20, 1.08, 1.36, 0.10, 3, [146, 152, 162], pEdge);
+      addRoundedPrism(quads, -0.46 - splitGap * 0.5, 0, pistonZ - 0.18, pistonZ, 0.78, 0.88, 0.08, 2, [118, 124, 134], null);
 
-      addRoundedPrism(quads, 0.56 + splitGap * 0.5, 0, pistonZ, pistonZ + 0.20, 1.08, 1.36, 0.10, 3, pBRgb, pEdge);
-      addRoundedPrism(quads, 0.46 + splitGap * 0.5, 0, pistonZ - 0.18, pistonZ, 0.78, 0.88, 0.08, 2, [178, 86, 24], null);
+      addRoundedPrism(quads, 0.56 + splitGap * 0.5, 0, pistonZ, pistonZ + 0.20, 1.08, 1.36, 0.10, 3, [116, 122, 132], pEdge);
+      addRoundedPrism(quads, 0.46 + splitGap * 0.5, 0, pistonZ - 0.18, pistonZ, 0.78, 0.88, 0.08, 2, [92, 98, 108], null);
 
-      // Transform & backface-cull quads
       const screenQuads = [];
       for (const q of quads) {
         const p0 = project(q.v[0]);
@@ -634,11 +695,10 @@
       }
       screenQuads.sort((a, b) => a.depth - b.depth);
 
-      // Guide pin alignment hairlines when open
       if (pistonZ > 0.32) {
         ctx.save();
         ctx.setLineDash([3, 5]);
-        ctx.strokeStyle = "rgba(227, 83, 15, 0.34)";
+        ctx.strokeStyle = "rgba(200, 82, 20, 0.36)";
         ctx.lineWidth = 1;
         for (const [gx, gy] of [[-1.02, -0.58], [1.02, -0.58], [-1.02, 0.58], [1.02, 0.58]]) {
           const a = project([gx, gy, -0.04]);
@@ -651,7 +711,6 @@
         ctx.restore();
       }
 
-      // Draw shaded 3D mesh
       for (const q of screenQuads) {
         ctx.beginPath();
         ctx.moveTo(q.pts[0][0], q.pts[0][1]);
@@ -663,12 +722,12 @@
         ctx.fill();
         if (q.stroke) {
           ctx.strokeStyle = q.stroke;
-          ctx.lineWidth = 0.9;
+          ctx.lineWidth = 0.85;
           ctx.stroke();
         }
       }
 
-      // Animated Chopped Carbon Tow Flakes dropping into cavity during Phase 01
+      // Chopped carbon flakes descending in Phase 01
       if (timeline < 0.26) {
         const fade = timeline > 0.21 ? (0.26 - timeline) / 0.05 : 1;
         ctx.save();
@@ -679,17 +738,17 @@
           ctx.save();
           ctx.translate(p[0], p[1]);
           ctx.rotate(f.rot + flakeDrop * 1.4);
-          ctx.fillStyle = "#2b2f38";
-          ctx.strokeStyle = "#e3530f";
-          ctx.lineWidth = 0.8;
-          ctx.fillRect(-f.size * 58, -f.size * 22, f.size * 116, f.size * 44);
-          ctx.strokeRect(-f.size * 58, -f.size * 22, f.size * 116, f.size * 44);
+          ctx.fillStyle = "#262930";
+          ctx.strokeStyle = "rgba(218, 222, 230, 0.45)";
+          ctx.lineWidth = 0.75;
+          ctx.fillRect(-f.size * 56, -f.size * 20, f.size * 112, f.size * 40);
+          ctx.strokeRect(-f.size * 56, -f.size * 20, f.size * 112, f.size * 40);
           ctx.restore();
         }
         ctx.restore();
       }
 
-      // Animated Amber Epoxy Resin Beads squeezing out radial & vertical bleed channels in Phase 03
+      // Subtle resin bleed beads in Phase 03
       if (bleedFlow > 0.02) {
         ctx.save();
         const dirs = [
@@ -701,14 +760,14 @@
         ];
         for (const [bx, by, bz, dx, dy] of dirs) {
           for (let k = 0; k < 3; k++) {
-            const pT = ((now * 0.0018 + k * 0.33) % 1) * bleedFlow;
+            const pT = ((now * 0.0017 + k * 0.33) % 1) * bleedFlow;
             const px = bx + dx * pT;
             const py = by + dy * pT;
             const pz = dx === 0 && dy === 0 ? bz + pT * 0.16 : bz;
             const sp = project([px, py, pz]);
-            ctx.fillStyle = `rgba(242, 118, 34, ${(1 - pT * 0.65) * bleedFlow})`;
+            ctx.fillStyle = `rgba(216, 98, 34, ${(1 - pT * 0.65) * bleedFlow})`;
             ctx.beginPath();
-            ctx.arc(sp[0], sp[1], 3.5 + (1 - pT) * 2.5, 0, Math.PI * 2);
+            ctx.arc(sp[0], sp[1], 3.2 + (1 - pT) * 2.2, 0, Math.PI * 2);
             ctx.fill();
           }
         }
@@ -723,6 +782,7 @@
   }
 
   applyOSDefaults();
+  initSavingsPanel();
   initCutaway();
   initRecipeCalculator();
   initPressCanvas();
