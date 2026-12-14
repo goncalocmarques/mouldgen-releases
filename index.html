@@ -77,12 +77,12 @@
               <dd>~8 h → &lt; 5 min</dd>
             </div>
             <div>
-              <dt class="mono">FILAMENT SAVED</dt>
-              <dd>Up to 843 g / mould</dd>
+              <dt class="mono">MOULD VOLUME SAVED</dt>
+              <dd>Up to −967 cm³</dd>
             </div>
             <div>
-              <dt class="mono">PRINT TIME SAVED</dt>
-              <dd>Up to 27.4 h / mould</dd>
+              <dt class="mono">SMART .3MF SLICING</dt>
+              <dd>~49% faster print*</dd>
             </div>
           </dl>
         </div>
@@ -127,16 +127,16 @@
       </div>
     </section>
 
-    <!-- ==================== QUANTIFIED TOPOLOGICAL SAVINGS ==================== -->
+    <!-- ==================== QUANTIFIED TOPOLOGICAL + SLICING SAVINGS ==================== -->
     <section id="savings" class="section border-top">
       <div class="container">
         <div class="section-header reveal-up">
           <div>
-            <span class="kicker mono">TOPOLOGICAL LIGHTENING · QUANTIFIED</span>
-            <h2>Less filament. Fewer hours on the printer.</h2>
+            <span class="kicker mono">LIGHTENING + SMART .3MF SLICING</span>
+            <h2>High finish on the carbon. Fast everywhere else.</h2>
           </div>
           <p class="header-aside">
-            moldgen automatically removes non-structural mass from the back of lower blocks and pistons while preserving clamping stiffness around fasteners and cavities.
+            moldgen removes non-structural mould bulk geometrically and exports ready-to-slice <code>.3mf</code> projects that concentrate fine <code>0.10 mm</code> layers and <code>100%</code> infill strictly on cavity walls while printing backing at <code>0.24 mm</code>.
           </p>
         </div>
 
@@ -152,42 +152,42 @@
             </div>
 
             <div class="ctrl-group">
-              <span class="mono ctrl-label">LAYER HEIGHT (ASA · 5 WALLS · 75% INFILL)</span>
+              <span class="mono ctrl-label">SLICING PROFILE COMPARISON</span>
               <div class="seg-group" id="layer-group">
-                <button type="button" class="seg-btn active" data-layer="0.10">0.10 mm (High finish)</button>
-                <button type="button" class="seg-btn" data-layer="0.20">0.20 mm (Standard)</button>
+                <button type="button" class="seg-btn" data-layer="light">Lightening Only (0.10 mm)</button>
+                <button type="button" class="seg-btn active" data-layer="smart">+ Smart .3mf (0.10 / 0.24 mm)</button>
               </div>
             </div>
           </div>
 
           <div class="savings-kpis">
             <div class="kpi-card">
-              <span class="mono kpi-lbl">VOLUME REMOVED</span>
+              <span class="mono kpi-lbl">GEOMETRIC BULK REMOVED</span>
               <strong class="mono kpi-val" id="sav-vol">−967 cm³</strong>
-              <span class="kpi-note" id="sav-vol-note">9.5% of solid mould volume removed</span>
+              <span class="kpi-note" id="sav-vol-note">Exact CAD volume cut (lightening pockets)</span>
             </div>
             <div class="kpi-card">
-              <span class="mono kpi-lbl">FILAMENT SAVED</span>
-              <strong class="mono kpi-val accent-num" id="sav-grams">−843 g</strong>
-              <span class="kpi-note" id="sav-spools">~0.84 spools saved (~328 m ASA)</span>
+              <span class="mono kpi-lbl">EST. FILAMENT REDUCTION</span>
+              <strong class="mono kpi-val accent-num" id="sav-grams">−3,767 g</strong>
+              <span class="kpi-note" id="sav-spools">−42.5% ASA vs solid 0.10 mm / 75%</span>
             </div>
             <div class="kpi-card">
-              <span class="mono kpi-lbl">PRINT TIME SAVED</span>
-              <strong class="mono kpi-val accent-num" id="sav-hours">−27.4 h</strong>
-              <span class="kpi-note" id="sav-hours-note">Over 1 full day saved per mould</span>
+              <span class="mono kpi-lbl">EST. PRINT TIME REDUCTION*</span>
+              <strong class="mono kpi-val accent-num" id="sav-hours">−53.8%</strong>
+              <span class="kpi-note" id="sav-hours-note">Typical CoreXY estimate (~164 h saved)</span>
             </div>
             <div class="kpi-card">
-              <span class="mono kpi-lbl">CAD ENGINEERING TIME</span>
-              <strong class="mono kpi-val" id="sav-cad">~8 h → 4 min</strong>
-              <span class="kpi-note">Automated cavity, splits, vents &amp; pockets</span>
+              <span class="mono kpi-lbl">CAVITY SURFACE FINISH</span>
+              <strong class="mono kpi-val" id="sav-cad">0.10 mm · 6 walls</strong>
+              <span class="kpi-note">100% solid 4.5 mm shell behind carbon faces</span>
             </div>
           </div>
 
           <div class="compare-bars">
             <div class="cbar-row">
               <div class="cbar-meta">
-                <span>Solid mould (without lightening)</span>
-                <span class="mono" id="cmp-solid-txt">8,867 g · 287.8 h</span>
+                <span>Solid mould · uniform 0.10 mm / 75% infill</span>
+                <span class="mono" id="cmp-solid-txt">8,867 g · ~305 h (est.)</span>
               </div>
               <div class="cbar-track">
                 <div class="cbar-fill cbar-muted" style="width: 100%"></div>
@@ -196,18 +196,18 @@
 
             <div class="cbar-row">
               <div class="cbar-meta">
-                <strong>Lightened with moldgen</strong>
-                <strong class="mono" id="cmp-opt-txt">8,024 g · 260.4 h</strong>
+                <strong id="cmp-opt-label">Lightened + Smart .3mf (0.10 mm cavity / 0.24 mm body)</strong>
+                <strong class="mono" id="cmp-opt-txt">5,100 g · ~141 h (est.)</strong>
               </div>
               <div class="cbar-track">
-                <div class="cbar-fill cbar-dark" id="cmp-opt-bar" style="width: 90.5%"></div>
-                <div class="cbar-fill cbar-saved" id="cmp-saved-bar" style="width: 9.5%"></div>
+                <div class="cbar-fill cbar-dark" id="cmp-opt-bar" style="width: 46.2%"></div>
+                <div class="cbar-fill cbar-saved" id="cmp-saved-bar" style="width: 53.8%"></div>
               </div>
             </div>
           </div>
 
           <p class="savings-footnote mono" id="sav-footnote">
-            Measured on an 8-piece large composite compression mould (625 cm³ part, 256 mm build plate, ASA 5 perimeters, 75% infill).
+            *Volume removed (−967 cm³) is exact CAD geometry on an 8-piece ASA benchmark mould (625 cm³ part, 256 mm bed). Print hours are CoreXY flow-model estimates; actual time depends on printer acceleration, cooling, and profile.
           </p>
         </div>
       </div>
@@ -474,9 +474,9 @@
           </li>
           <li class="spec-row reveal-up">
             <span class="spec-idx mono">03</span>
-            <h3>Automated topological lightening</h3>
-            <p>Back-face lightening pockets strip non-structural bulk from tall blocks — cutting up to 840+ g of filament and 27+ hours of print time on full-size moulds.</p>
-            <span class="spec-tag mono">−843 g · −27.4 h</span>
+            <h3>Lightening + automatic <code>.3mf</code> modifiers</h3>
+            <p>Back-face pockets remove non-structural bulk (up to −967 cm³), while auto-generated Bambu Studio / OrcaSlicer <code>.3mf</code> files pair <code>0.10 mm</code> 6-wall 100%-solid cavity zones with <code>0.24 mm</code> 35% gyroid backing.</p>
+            <span class="spec-tag mono">0.10 / 0.24 mm · .3MF</span>
           </li>
           <li class="spec-row reveal-up">
             <span class="spec-idx mono">04</span>

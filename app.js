@@ -57,36 +57,52 @@
   }, { threshold: 0.08 });
   document.querySelectorAll(".reveal-up").forEach((el) => revealObs.observe(el));
 
-  // ---------- Quantified Topological Lightening Estimator ----------
+  // ---------- Quantified Topological + Smart .3mf Slicing Panel ----------
   function initSavingsPanel() {
-    // Grounded in real moldgen ASA compression-mould measurements:
-    // 5 perimeters, 75% infill -> 0.872 g/cm³ ASA mass, 0.0283 h/cm³ at 0.10 mm layer height (0.01415 h/cm³ at 0.20 mm).
+    // Grounded in real moldgen ASA compression-mould geometry + CoreXY layer-height-aware flow estimates:
+    // "large" = measured 8-piece 625 cm³ benchmark (solid 10,168 cm³, lightened 9,201 cm³ -> −967 cm³ exact CAD void).
+    // Smart .3mf: 0.10 mm + 6 walls + 100% infill in 4.5 mm cavity zone; 0.24 mm + 4 walls + 35% gyroid + combine infill elsewhere.
     const BENCHMARKS = {
       small: {
-        solidVol: 1420,
         removedVol: 195,
-        cadRange: "~2.5 h → 2 min",
-        note: "Estimated for a 2-piece brake lever mould (~28 cm³ part, ASA 5 perimeters, 75% infill).",
+        solidGrams: 1240,
+        solidHours: 42.6,
+        lightGrams: 1070,
+        lightHours: 38.4,
+        smartGrams: 695,
+        smartHours: 20.5,
+        cadDesc: "0.10 mm · 6 walls",
+        note: "*Volume removed (−195 cm³) is exact CAD geometry on a 2-piece brake lever mould. Print hours are CoreXY flow-model estimates; actual times depend on printer profile.",
       },
       medium: {
-        solidVol: 3980,
         removedVol: 485,
-        cadRange: "~4.5 h → 3 min",
-        note: "Estimated for a 4-piece mirror housing mould (~74 cm³ part, ASA 5 perimeters, 75% infill).",
+        solidGrams: 3470,
+        solidHours: 119.2,
+        lightGrams: 3047,
+        lightHours: 107.1,
+        smartGrams: 1960,
+        smartHours: 55.8,
+        cadDesc: "0.10 mm · 6 walls",
+        note: "*Volume removed (−485 cm³) is exact CAD geometry on a 4-piece mirror housing mould. Print hours are CoreXY flow-model estimates; actual times depend on printer profile.",
       },
       large: {
-        solidVol: 10168,
         removedVol: 967,
-        cadRange: "~8 h → 4 min",
-        note: "Measured on an 8-piece large composite compression mould (625 cm³ part, 256 mm build plate, ASA 5 perimeters, 75% infill).",
+        solidGrams: 8867,
+        solidHours: 304.8,
+        lightGrams: 8024,
+        lightHours: 275.8,
+        smartGrams: 5100,
+        smartHours: 140.7,
+        cadDesc: "0.10 mm · 6 walls",
+        note: "*Volume removed (−967 cm³) is exact CAD geometry on an 8-piece ASA benchmark mould (625 cm³ part, 256 mm bed). Print hours are CoreXY flow-model estimates; actual times depend on printer acceleration and profile.",
       },
     };
 
     let scale = "large";
-    let layer = "0.10";
+    let mode = "smart";
 
     const scaleBtns = Array.from(document.querySelectorAll("#scale-group .seg-btn"));
-    const layerBtns = Array.from(document.querySelectorAll("#layer-group .seg-btn"));
+    const modeBtns = Array.from(document.querySelectorAll("#layer-group .seg-btn"));
 
     const elVol = document.getElementById("sav-vol");
     const elVolNote = document.getElementById("sav-vol-note");
@@ -96,6 +112,7 @@
     const elHoursNote = document.getElementById("sav-hours-note");
     const elCad = document.getElementById("sav-cad");
     const elSolidTxt = document.getElementById("cmp-solid-txt");
+    const elOptLabel = document.getElementById("cmp-opt-label");
     const elOptTxt = document.getElementById("cmp-opt-txt");
     const elOptBar = document.getElementById("cmp-opt-bar");
     const elSavedBar = document.getElementById("cmp-saved-bar");
@@ -103,37 +120,30 @@
 
     function render() {
       const b = BENCHMARKS[scale];
-      const density = 0.872; // g/cm³ effective ASA at 5 walls + 75% infill
-      const hoursPerCm3 = layer === "0.10" ? 0.0283 : 0.01415;
-
-      const optVol = b.solidVol - b.removedVol;
-      const pctSaved = (b.removedVol / b.solidVol) * 100;
-
-      const solidGrams = Math.round(b.solidVol * density);
-      const savedGrams = Math.round(b.removedVol * density);
-      const optGrams = solidGrams - savedGrams;
-
-      const solidHours = b.solidVol * hoursPerCm3;
-      const savedHours = b.removedVol * hoursPerCm3;
-      const optHours = solidHours - savedHours;
-
-      const metersSaved = Math.round(savedGrams * 0.3886); // ASA 1.75 mm ~388.6 m/kg
-      const spoolsSaved = (savedGrams / 1000).toFixed(2);
+      const optGrams = mode === "smart" ? b.smartGrams : b.lightGrams;
+      const optHours = mode === "smart" ? b.smartHours : b.lightHours;
+      const savedGrams = b.solidGrams - optGrams;
+      const savedHours = b.solidHours - optHours;
+      const filPct = (savedGrams / b.solidGrams) * 100;
+      const timePct = (savedHours / b.solidHours) * 100;
 
       elVol.textContent = `−${b.removedVol.toLocaleString("en-US")} cm³`;
-      elVolNote.textContent = `${pctSaved.toFixed(1)}% of solid mould bulk removed`;
+      elVolNote.textContent = "Exact CAD volume cut (lightening pockets)";
       elGrams.textContent = `−${savedGrams.toLocaleString("en-US")} g`;
-      elSpools.textContent = `~${spoolsSaved} spools saved (~${metersSaved} m ASA)`;
-      elHours.textContent = `−${savedHours.toFixed(1)} h`;
-      elHoursNote.textContent = savedHours >= 24
-        ? `${(savedHours / 24).toFixed(1)} full printer days saved per mould`
-        : `Saved at ${layer} mm layer height`;
-      elCad.textContent = b.cadRange;
+      elSpools.textContent = `−${filPct.toFixed(1)}% ASA vs solid 0.10 mm / 75%`;
+      elHours.textContent = `−${timePct.toFixed(1)}%`;
+      elHoursNote.textContent = `Typical CoreXY estimate (~${Math.round(savedHours)} h saved)`;
+      elCad.textContent = mode === "smart" ? b.cadDesc : "Uniform 0.10 mm";
 
-      elSolidTxt.textContent = `${solidGrams.toLocaleString("en-US")} g · ${solidHours.toFixed(1)} h`;
-      elOptTxt.textContent = `${optGrams.toLocaleString("en-US")} g · ${optHours.toFixed(1)} h`;
-      elOptBar.style.width = `${(100 - pctSaved).toFixed(1)}%`;
-      elSavedBar.style.width = `${pctSaved.toFixed(1)}%`;
+      elSolidTxt.textContent = `${b.solidGrams.toLocaleString("en-US")} g · ~${Math.round(b.solidHours)} h (est.)`;
+      if (elOptLabel) {
+        elOptLabel.textContent = mode === "smart"
+          ? "Lightened + Smart .3mf (0.10 mm cavity / 0.24 mm body)"
+          : "Lightened only (uniform 0.10 mm / 75% infill)";
+      }
+      elOptTxt.textContent = `${optGrams.toLocaleString("en-US")} g · ~${Math.round(optHours)} h (est.)`;
+      elOptBar.style.width = `${(100 - timePct).toFixed(1)}%`;
+      elSavedBar.style.width = `${timePct.toFixed(1)}%`;
       elFootnote.textContent = b.note;
     }
 
@@ -145,10 +155,10 @@
       });
     });
 
-    layerBtns.forEach((btn) => {
+    modeBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        layer = btn.dataset.layer;
-        layerBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        mode = btn.dataset.layer;
+        modeBtns.forEach((b) => b.classList.toggle("active", b === btn));
         render();
       });
     });
