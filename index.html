@@ -3,525 +3,564 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>moldgen — Moldes de Forged Carbon Automáticos para macOS e Windows</title>
-  <meta name="description" content="Transforma ficheiros STEP e STL em moldes de compressão prontos a imprimir em 3D: partição inteligente, varões DIN 9021, respiros de resina, aligeiramento e receita exata de fibra e resina.">
-  <meta name="theme-color" content="#090a0d">
-  <meta property="og:title" content="moldgen — Moldes de Forged Carbon em Minutos">
-  <meta property="og:description" content="Software desktop nativo (macOS &amp; Windows) para gerar moldes de compressão 3D-printable com partição, respiros e receita exata.">
+  <title>moldgen — Moldes de Carbono Forjado, Prontos a Imprimir</title>
+  <meta name="description" content="Transforma ficheiros STEP e STL em moldes de compressão para forged carbon em minutos. Partição automática, respiros de resina, aligeiramento e receita exata para macOS e Windows.">
+  <meta name="theme-color" content="#efeee9">
+  <meta property="og:title" content="moldgen — Moldes de Carbono Forjado em Minutos">
+  <meta property="og:description" content="Software desktop para macOS e Windows que transforma qualquer peça CAD num molde de compressão pronto a imprimir em 3D.">
   <meta property="og:image" content="assets/icon-512.png">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="apple-touch-icon" href="assets/icon-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
-
-  <header class="nav-wrap">
-    <nav class="nav container" aria-label="Navegação principal">
-      <a href="#top" class="brand">
-        <img src="assets/logo.png" alt="Logótipo moldgen" width="34" height="34">
-        <span>moldgen</span>
+  <!-- ==================== TOP BAR ==================== -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="moldgen início">
+        <img src="assets/logo.png" alt="moldgen" width="30" height="30">
+        <span class="brand-word">moldgen</span>
       </a>
 
-      <div class="nav-links">
-        <a href="#workflow">Como funciona</a>
-        <a href="#features">Engenharia</a>
+      <nav class="nav-links" aria-label="Secções">
+        <a href="#press-sim">Ciclo 3D</a>
+        <a href="#cutaway">Raio-X do molde</a>
+        <a href="#recipe">Calculadora</a>
+        <a href="#vantagens">Vantagens</a>
         <a href="#download">Download</a>
-        <a href="#install">Instalação</a>
-      </div>
+      </nav>
 
-      <div class="nav-actions">
-        <span class="ver-pill" id="nav-version" title="Última versão publicada">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span class="ver-text">v0.2</span>
-        </span>
-        <a href="#download" class="btn btn-sm btn-primary shine">
-          Descarregar
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      <div class="topbar-right">
+        <span class="version-tag mono" id="nav-version">v0.2</span>
+        <a href="#download" class="cta-btn cta-btn-sm">
+          <span>Descarregar</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
         </a>
       </div>
-    </nav>
+    </div>
   </header>
 
   <main id="top">
-    <!-- ==================== HERO ==================== -->
+    <!-- ==================== HERO (ARCHITECTURAL PAPER) ==================== -->
     <section class="hero container">
-      <div class="hero-copy reveal in">
-        <div class="eyebrow-badge">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>Desktop Nativo · macOS Apple Silicon &amp; Windows x64</span>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="doc-meta mono clip-reveal">
+            <span>SOFTWARE DE ENGENHARIA PARA FORGED CARBON</span>
+            <span class="sep">/</span>
+            <span>MACOS &amp; WINDOWS</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="line-mask"><span class="line-in">Do ficheiro CAD ao molde</span></span>
+            <span class="line-mask"><span class="line-in">de carbono, <em>pronto a imprimir.</em></span></span>
+          </h1>
+
+          <p class="hero-lead reveal-up">
+            Esquece horas a desenhar cavidades, folgas e planos de partição à mão. Carrega o teu <strong>STEP</strong> ou <strong>STL</strong> e o <strong>moldgen</strong> gera o molde de compressão completo — com pistões, canais de saída de resina, aligeiramento e a receita exata de fibra.
+          </p>
+
+          <div class="hero-actions reveal-up">
+            <a id="hero-primary-btn" href="#download" class="cta-btn cta-btn-lg" data-magnetic>
+              <span class="os-ico" id="hero-os-icon" aria-hidden="true"></span>
+              <span id="hero-primary-label">Descarregar para macOS</span>
+              <span class="cta-pill mono" id="hero-primary-meta">Apple Silicon</span>
+            </a>
+            <a id="hero-alt-btn" href="#download" class="link-quiet">
+              <span id="hero-alt-label">Também disponível para Windows</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <dl class="hero-facts reveal-up">
+            <div>
+              <dt class="mono">ENTRADA</dt>
+              <dd>STEP &amp; STL</dd>
+            </div>
+            <div>
+              <dt class="mono">EXPORTAÇÃO</dt>
+              <dd>3MF &amp; STEP prontos a fatiar</dd>
+            </div>
+            <div>
+              <dt class="mono">POUPANÇA MÉDIA</dt>
+              <dd>Até 1 kg de filamento / molde</dd>
+            </div>
+          </dl>
         </div>
 
-        <h1>
-          Moldes de <span class="gradient-text">forged carbon</span>, prontos a imprimir em minutos.
-        </h1>
+        <!-- Sculpted 3D Motorsport Steering-Wheel Press Simulator -->
+        <div class="press-stage" id="press-sim">
+          <div class="stage-bar mono">
+            <span class="stage-code">SIMULAÇÃO // VOLANTE_GT_01</span>
+            <span class="stage-phase" id="stage-phase-readout">04 · DESMOLDAGEM</span>
+          </div>
 
-        <p class="hero-sub">
-          Carrega o teu ficheiro <strong>STEP</strong> ou <strong>STL</strong> e gera automaticamente o molde de compressão completo — com partição inteligente, pistões, alojamento para anilhas DIN 9021, canais de escoamento de resina, aligeiramento e receita exata de fibra.
+          <div class="canvas-box">
+            <canvas id="press-canvas" aria-label="Simulação 3D interativa de um molde de compressão de volante em carbono forjado"></canvas>
+            <div class="orbit-cue mono" id="orbit-cue">Arrasta para rodar 360°</div>
+          </div>
+
+          <div class="stage-controls">
+            <div class="phase-tabs" role="tablist" aria-label="Fases de prensagem">
+              <button type="button" class="phase-btn" role="tab" data-phase="0">
+                <span class="mono">01</span> Fibra
+              </button>
+              <button type="button" class="phase-btn" role="tab" data-phase="1">
+                <span class="mono">02</span> Fecho
+              </button>
+              <button type="button" class="phase-btn" role="tab" data-phase="2">
+                <span class="mono">03</span> Prensa
+              </button>
+              <button type="button" class="phase-btn active" role="tab" data-phase="3">
+                <span class="mono">04</span> Desmoldar
+              </button>
+            </div>
+
+            <div class="scrubber-row">
+              <button type="button" class="play-btn mono" id="press-play" aria-label="Pausar ou retomar animação">
+                <span id="press-play-ico">⏸</span>
+              </button>
+              <input type="range" id="press-scrubber" min="0" max="1000" value="840" aria-label="Linha temporal do ciclo de prensagem">
+              <span class="mono scrubber-pct" id="press-pct">84%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KINETIC TECHNICAL MARQUEE ==================== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track mono">
+        <span>IMPORTAÇÃO STEP &amp; STL</span><span class="m-dot">/</span>
+        <span>PARTIÇÃO AUTOMÁTICA SEM CANTOS FRÁGEIS</span><span class="m-dot">/</span>
+        <span>CANAIS DE ESCOAMENTO DE RESINA</span><span class="m-dot">/</span>
+        <span>ALIGEIRAMENTO TOPOLÓGICO</span><span class="m-dot">/</span>
+        <span>ASSENTOS PARA VARÕES &amp; ANILHAS</span><span class="m-dot">/</span>
+        <span>RECEITA EXATA À GRAMA</span><span class="m-dot">/</span>
+        <span>MACOS &amp; WINDOWS</span><span class="m-dot">/</span>
+        <span>IMPORTAÇÃO STEP &amp; STL</span><span class="m-dot">/</span>
+        <span>PARTIÇÃO AUTOMÁTICA SEM CANTOS FRÁGEIS</span><span class="m-dot">/</span>
+        <span>CANAIS DE ESCOAMENTO DE RESINA</span><span class="m-dot">/</span>
+        <span>ALIGEIRAMENTO TOPOLÓGICO</span><span class="m-dot">/</span>
+        <span>ASSENTOS PARA VARÕES &amp; ANILHAS</span><span class="m-dot">/</span>
+        <span>RECEITA EXATA À GRAMA</span><span class="m-dot">/</span>
+        <span>MACOS &amp; WINDOWS</span><span class="m-dot">/</span>
+      </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE SECTION CUTAWAY (CARBON BAND) ==================== -->
+    <section id="cutaway" class="band-dark">
+      <div class="container">
+        <div class="section-header-row reveal-up">
+          <div>
+            <span class="kicker mono">CORTE A-A · INSPEÇÃO INTERNA</span>
+            <h2>Engenharia invisível por fora.<br><em>Decisiva na prensa.</em></h2>
+          </div>
+          <p class="header-aside">
+            Arrasta o plano de corte para comparar o exterior impresso em 3D com tudo o que o moldgen calcula automaticamente no interior do molde.
+          </p>
+        </div>
+
+        <div class="cutaway-frame reveal-up" id="cutaway-box">
+          <div class="cutaway-topbar mono">
+            <span>EXTERIOR IMPRESSO (PLA / PETG / ASA)</span>
+            <span class="cutaway-pos" id="cutaway-readout">PLANO DE CORTE · 52%</span>
+            <span>CORTE INTERNO CAD</span>
+          </div>
+
+          <div class="cutaway-stage" id="cutaway-stage">
+            <!-- LAYER 1 (RIGHT / UNDERNEATH): INTERNAL X-RAY SECTION CUT -->
+            <svg viewBox="0 0 1100 460" class="cutaway-svg" aria-label="Corte interno CAD do molde">
+              <rect width="1100" height="460" fill="#101216"/>
+              <!-- Precision blueprint lines -->
+              <g stroke="rgba(255,255,255,0.04)" stroke-width="1">
+                <line x1="0" y1="115" x2="1100" y2="115"/>
+                <line x1="0" y1="230" x2="1100" y2="230"/>
+                <line x1="0" y1="345" x2="1100" y2="345"/>
+                <line x1="275" y1="0" x2="275" y2="460"/>
+                <line x1="550" y1="0" x2="550" y2="460"/>
+                <line x1="825" y1="0" x2="825" y2="460"/>
+              </g>
+              <defs>
+                <pattern id="hatch" width="10" height="10" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+                  <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(255,255,255,0.09)" stroke-width="1.2"/>
+                </pattern>
+                <pattern id="carbonHatch" width="8" height="8" patternTransform="rotate(-35)" patternUnits="userSpaceOnUse">
+                  <rect width="4" height="4" fill="#2b2e36"/>
+                  <rect x="4" y="4" width="4" height="4" fill="#1f2229"/>
+                </pattern>
+              </defs>
+
+              <!-- Lower mould body cross-section (with lightening pockets & tie rod walls) -->
+              <path d="M130 220 H255 Q275 220 275 240 V315 H825 V240 Q825 220 845 220 H970 L982 232 V390 H118 V232 Z" fill="url(#hatch)" stroke="#d4d2cb" stroke-width="2"/>
+
+              <!-- Lightening pockets underneath -->
+              <rect x="165" y="338" width="135" height="52" rx="4" fill="#101216" stroke="#646973" stroke-width="1.5" stroke-dasharray="5 3"/>
+              <rect x="800" y="338" width="135" height="52" rx="4" fill="#101216" stroke="#646973" stroke-width="1.5" stroke-dasharray="5 3"/>
+              <rect x="460" y="346" width="180" height="44" rx="4" fill="#101216" stroke="#646973" stroke-width="1.5" stroke-dasharray="5 3"/>
+
+              <!-- Forged Carbon Part seated in cavity -->
+              <path d="M278 270 H822 V312 H278 Z" fill="url(#carbonHatch)" stroke="#e3530f" stroke-width="2"/>
+              <circle cx="332" cy="291" r="21" fill="url(#carbonHatch)" stroke="#e3530f" stroke-width="2"/>
+              <circle cx="768" cy="291" r="21" fill="url(#carbonHatch)" stroke="#e3530f" stroke-width="2"/>
+
+              <!-- Upper split piston with R15 root fillet & 0.5mm clearance -->
+              <path d="M150 112 H546 V264 H284 V215 Q284 185 254 185 H150 Z" fill="rgba(78,139,230,0.14)" stroke="#7cb0ff" stroke-width="2"/>
+              <path d="M554 112 H950 V185 H846 Q816 185 816 215 V264 H554 Z" fill="rgba(227,83,15,0.14)" stroke="#f08a24" stroke-width="2"/>
+
+              <!-- Radial parting bleed channels (4x2 mm) -->
+              <rect x="118" y="216" width="142" height="8" fill="#e3530f"/>
+              <rect x="840" y="216" width="142" height="8" fill="#e3530f"/>
+
+              <!-- Vertical window bleed channel Ø5mm -->
+              <rect x="544" y="112" width="12" height="158" fill="#e3530f" opacity="0.9"/>
+              <rect x="520" y="106" width="60" height="8" fill="#e3530f"/>
+
+              <!-- Tie rod through-holes & DIN 9021 wide washer clearance -->
+              <circle cx="190" cy="285" r="14" fill="#101216" stroke="#ecebe6" stroke-width="2"/>
+              <circle cx="190" cy="285" r="26" fill="none" stroke="#e3530f" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <circle cx="910" cy="285" r="14" fill="#101216" stroke="#ecebe6" stroke-width="2"/>
+              <circle cx="910" cy="285" r="26" fill="none" stroke="#e3530f" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+              <!-- Technical callout annotations -->
+              <g class="svg-callout">
+                <line x1="556" y1="106" x2="618" y2="62" stroke="#e3530f" stroke-width="1.3"/>
+                <circle cx="556" cy="106" r="3.5" fill="#e3530f"/>
+                <text x="626" y="66">RESPIRO VERTICAL Ø5 mm + COLETOR</text>
+
+                <line x1="888" y1="216" x2="930" y2="150" stroke="#e3530f" stroke-width="1.3"/>
+                <circle cx="888" cy="216" r="3.5" fill="#e3530f"/>
+                <text x="804" y="138">RASGO DE RESINA 4×2 mm</text>
+
+                <line x1="825" y1="200" x2="770" y2="152" stroke="#7cb0ff" stroke-width="1.3"/>
+                <circle cx="825" cy="200" r="3.5" fill="#7cb0ff"/>
+                <text x="615" y="148">FILETE R15 + FOLGA 0.5 mm</text>
+
+                <line x1="866" y1="364" x2="866" y2="424" stroke="#9ca3af" stroke-width="1.3"/>
+                <circle cx="866" cy="364" r="3.5" fill="#9ca3af"/>
+                <text x="720" y="438">ALIGEIRAMENTO AUTOMÁTICO (−966 cm³)</text>
+
+                <line x1="910" y1="311" x2="958" y2="352" stroke="#ecebe6" stroke-width="1.3"/>
+                <text x="938" y="370">ANILHA LARGA</text>
+                <text x="938" y="386">PAREDE ≥ 5.3 mm</text>
+              </g>
+            </svg>
+
+            <!-- LAYER 2 (LEFT / CLIPPED OVERLAY): SOLID EXTERIOR MOULD -->
+            <div class="cutaway-overlay" id="cutaway-overlay">
+              <svg viewBox="0 0 1100 460" class="cutaway-svg" aria-hidden="true">
+                <rect width="1100" height="460" fill="#16181d"/>
+                <g stroke="rgba(255,255,255,0.035)" stroke-width="1">
+                  <line x1="0" y1="115" x2="1100" y2="115"/>
+                  <line x1="0" y1="230" x2="1100" y2="230"/>
+                  <line x1="0" y1="345" x2="1100" y2="345"/>
+                </g>
+
+                <!-- Exterior lower mould blocks (split halves) -->
+                <path d="M118 232 L130 220 H548 V390 H118 Z" fill="#215e46" stroke="#3da57c" stroke-width="2"/>
+                <path d="M552 220 H970 L982 232 V390 H552 Z" fill="#1b4d39" stroke="#3da57c" stroke-width="2"/>
+
+                <!-- V-groove pry chamfer at parting line -->
+                <polygon points="118,220 132,206 132,232" fill="#0d0e10"/>
+                <polygon points="982,220 968,206 968,232" fill="#0d0e10"/>
+
+                <!-- Exterior upper piston plates -->
+                <rect x="150" y="112" width="396" height="96" rx="4" fill="#2e599e" stroke="#6aa0f5" stroke-width="2"/>
+                <rect x="554" y="112" width="396" height="96" rx="4" fill="#9c5015" stroke="#e38234" stroke-width="2"/>
+
+                <!-- Side M5 threaded rods + washers -->
+                <g>
+                  <rect x="92" y="275" width="26" height="20" rx="2" fill="#9ea4b0"/>
+                  <rect x="114" y="259" width="7" height="52" rx="1" fill="#d8dde6"/>
+                  <rect x="982" y="275" width="26" height="20" rx="2" fill="#9ea4b0"/>
+                  <rect x="979" y="259" width="7" height="52" rx="1" fill="#d8dde6"/>
+                </g>
+
+                <!-- Subtle exterior layer lines -->
+                <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+                  <line x1="122" y1="255" x2="544" y2="255"/>
+                  <line x1="122" y1="315" x2="544" y2="315"/>
+                  <line x1="122" y1="355" x2="544" y2="355"/>
+                </g>
+
+                <!-- Exterior callouts -->
+                <g class="svg-callout">
+                  <line x1="128" y1="218" x2="180" y2="160" stroke="#ecebe6" stroke-width="1.3"/>
+                  <circle cx="128" cy="218" r="3.5" fill="#ecebe6"/>
+                  <text x="188" y="158">CHANFRO EM V PARA DESMOLDAR</text>
+
+                  <line x1="114" y1="285" x2="184" y2="335" stroke="#ecebe6" stroke-width="1.3"/>
+                  <circle cx="114" cy="285" r="3.5" fill="#ecebe6"/>
+                  <text x="192" y="340">VARÃO M5 + ANILHA LARGA</text>
+
+                  <text x="150" y="92" fill="#9cbff5">BLOCO PISTÃO A · PRONTO A IMPRIMIR</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Laser Section Handle -->
+            <div class="cutaway-handle" id="cutaway-handle" aria-hidden="true">
+              <div class="handle-knob mono">◀ A-A ▶</div>
+            </div>
+
+            <input type="range" id="cutaway-range" class="cutaway-input" min="6" max="94" value="52" aria-label="Mover plano de corte A-A">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE RECIPE WORKBENCH (PAPER BAND) ==================== -->
+    <section id="recipe" class="section container">
+      <div class="section-header-row reveal-up">
+        <div>
+          <span class="kicker mono">RECEITA INTEGRADA</span>
+          <h2>Quanto carbono e resina<br><em>leva a tua peça?</em></h2>
+        </div>
+        <p class="header-aside">
+          A cada molde gerado, o moldgen calcula automaticamente a receita exata à grama — experimenta aqui com os valores reais do software.
         </p>
+      </div>
 
-        <div class="hero-cta-row">
-          <a id="hero-primary-btn" href="#download" class="btn btn-lg btn-primary shine">
-            <span class="btn-icon" id="hero-os-icon" aria-hidden="true"></span>
-            <span id="hero-primary-label">Descarregar para este computador</span>
-            <span class="btn-meta" id="hero-primary-meta">macOS / Windows</span>
-          </a>
-          <a id="hero-alt-btn" href="#download" class="btn btn-lg btn-ghost">
-            <span id="hero-alt-label">Outra plataforma</span>
-          </a>
+      <div class="recipe-board reveal-up">
+        <div class="recipe-inputs">
+          <div class="preset-row">
+            <span class="mono field-cap">EXEMPLOS REAIS</span>
+            <div class="presets">
+              <button type="button" class="preset-btn" data-vol="28" data-tow="20">Manete · 28 cm³</button>
+              <button type="button" class="preset-btn" data-vol="74" data-tow="25">Espelho · 74 cm³</button>
+              <button type="button" class="preset-btn active" data-vol="165" data-tow="30">Volante GT · 165 cm³</button>
+            </div>
+          </div>
+
+          <div class="dial-field">
+            <div class="dial-head">
+              <label for="vol-slider">Volume da peça</label>
+              <output id="vol-out" class="mono">165 cm³</output>
+            </div>
+            <input type="range" id="vol-slider" min="15" max="400" step="1" value="165">
+          </div>
+
+          <div class="dial-field">
+            <div class="dial-head">
+              <label for="tow-slider">Reforço com fio contínuo (tow)</label>
+              <output id="tow-out" class="mono">30%</output>
+            </div>
+            <input type="range" id="tow-slider" min="0" max="40" step="5" value="30">
+          </div>
+
+          <div class="comp-bar-wrap">
+            <div class="comp-bar" aria-hidden="true">
+              <span class="bar-chopped" id="bar-chopped"></span>
+              <span class="bar-tow" id="bar-tow"></span>
+              <span class="bar-resin" id="bar-resin"></span>
+            </div>
+            <div class="comp-legend mono">
+              <span><i class="sw sw-chop"></i>Fibra picada</span>
+              <span><i class="sw sw-tow"></i>Fio contínuo</span>
+              <span><i class="sw sw-res"></i>Resina epóxi</span>
+            </div>
+          </div>
         </div>
 
-        <div class="hero-sublinks">
-          <a href="https://github.com/goncalocmarques/mouldgen-releases/releases" target="_blank" rel="noopener">Ver todas as versões &amp; checksums</a>
-          <span aria-hidden="true">·</span>
-          <span id="hero-release-meta">A sincronizar versão mais recente…</span>
+        <div class="recipe-output">
+          <div class="ro-head mono">
+            <span>RECEITA CALCULADA · MOLDGEN</span>
+            <span id="ro-mass">PESO ESTIMADO: 231.0 g</span>
+          </div>
+
+          <div class="ro-grid">
+            <div class="ro-cell">
+              <span class="mono ro-lbl">FIBRA PICADA</span>
+              <strong class="mono ro-val" id="val-chopped">97.0 g</strong>
+              <span class="ro-sub">Fibra de carbono cortada</span>
+            </div>
+            <div class="ro-cell">
+              <span class="mono ro-lbl">FIO CONTÍNUO (TOW)</span>
+              <strong class="mono ro-val" id="val-tow">41.6 g</strong>
+              <span class="ro-sub mono" id="val-tow-m">52.0 m de reforço</span>
+            </div>
+            <div class="ro-cell ro-accent">
+              <span class="mono ro-lbl">RESINA A MISTURAR</span>
+              <strong class="mono ro-val" id="val-resin-mix">178.3 g</strong>
+              <span class="ro-sub">Inclui margem de escoamento + copo</span>
+            </div>
+            <div class="ro-cell">
+              <span class="mono ro-lbl">RESINA NA PEÇA FINAL</span>
+              <strong class="mono ro-val" id="val-resin-part">92.4 g</strong>
+              <span class="ro-sub">Relação 60% fibra / 40% resina</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ARCHITECTURAL SPEC INDEX (CARBON BAND) ==================== -->
+    <section id="vantagens" class="band-dark">
+      <div class="container">
+        <div class="section-header-row reveal-up">
+          <div>
+            <span class="kicker mono">PORQUÊ O MOLDGEN</span>
+            <h2>Construído para quem<br><em>prensa carbono a sério.</em></h2>
+          </div>
+          <p class="header-aside">
+            Cada detalhe nasceu de testes reais em oficina — menos protótipos para o lixo e peças mais limpas logo na primeira prensagem.
+          </p>
         </div>
 
-        <ul class="trust-pills" aria-label="Destaques da arquitetura">
-          <li>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            100% Local · Zero ficheiros na nuvem
+        <ol class="spec-list">
+          <li class="spec-row reveal-up">
+            <span class="spec-idx mono">01</span>
+            <h3>Horas de modelação reduzidas a minutos</h3>
+            <p>Importa a peça, ajusta os parâmetros se quiseres e deixa o software gerar a cavidade, o pistão e todas as partições automaticamente.</p>
+            <span class="spec-tag mono">STEP / STL → 3MF</span>
           </li>
-          <li>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
-            Motor Cython nativo protegido
+          <li class="spec-row reveal-up">
+            <span class="spec-idx mono">02</span>
+            <h3>Escoamento de resina sem bolhas</h3>
+            <p>No forged carbon há sempre resina em excesso. Os rasgos radiais na linha de partição e os respiros verticais nas janelas deixam o excesso sair de forma controlada.</p>
+            <span class="spec-tag mono">4×2 mm + Ø5 mm</span>
           </li>
-          <li>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-            Auto-updates integrados na app
+          <li class="spec-row reveal-up">
+            <span class="spec-idx mono">03</span>
+            <h3>Menos filamento, a mesma rigidez</h3>
+            <p>O aligeiramento automático remove massa desnecessária das costas do molde — poupando centenas de gramas de filamento e horas de impressão 3D.</p>
+            <span class="spec-tag mono">−960 cm³ / MOLDE</span>
           </li>
-        </ul>
-      </div>
-
-      <!-- 3D CAD Viewport -->
-      <div class="viewport-card reveal in" data-glow>
-        <div class="viewport-header">
-          <div class="vp-title">
-            <img src="assets/icon-512.png" alt="" class="vp-badge-icon" width="20" height="20">
-            <span class="mono">VIEWPORT // MOLD_ASM_01</span>
-          </div>
-          <div class="vp-readout mono">
-            <span id="vp-state-label">EXPLOSÃO: 58%</span>
-            <span class="vp-sep">|</span>
-            <span>BLEED Ø5 + 4×2 mm</span>
-          </div>
-        </div>
-
-        <div class="canvas-stage">
-          <canvas id="mould-canvas" aria-label="Visualização 3D interativa de um molde de compressão moldgen"></canvas>
-          <div class="canvas-legend mono" aria-hidden="true">
-            <span><i class="dot dot-piston"></i>Pistão bipartido</span>
-            <span><i class="dot dot-part"></i>Peça Carbon</span>
-            <span><i class="dot dot-base"></i>Cavidade + Varões</span>
-            <span><i class="dot dot-bleed"></i>Resina / Respiro</span>
-          </div>
-          <div class="drag-hint mono" id="drag-hint">Arrasta para rodar 3D</div>
-        </div>
-
-        <div class="viewport-controls">
-          <button type="button" class="btn btn-sm btn-secondary" id="explode-toggle">
-            <span id="explode-toggle-icon" aria-hidden="true">⏸</span>
-            <span id="explode-toggle-text">Pausar ciclo</span>
-          </button>
-          <label class="slider-wrap">
-            <span class="mono slider-cap">Montado</span>
-            <input type="range" id="explode-slider" min="0" max="100" value="58" aria-label="Controlar explosão do molde">
-            <span class="mono slider-cap">Explodido</span>
-          </label>
-          <button type="button" class="btn btn-sm btn-ghost-subtle" id="explode-snap" title="Alternar vista explodida/fechada">
-            Explodir / Montar
-          </button>
-        </div>
+          <li class="spec-row reveal-up">
+            <span class="spec-idx mono">04</span>
+            <h3>Aperto firme em moldes impressos</h3>
+            <p>Furos para varões roscados colocados com espaço real para anilhas largas e paredes reforçadas para não vergarem nem racharem sob prensa.</p>
+            <span class="spec-tag mono">PAREDES ≥ 4.8 mm</span>
+          </li>
+          <li class="spec-row reveal-up">
+            <span class="spec-idx mono">05</span>
+            <h3>100% no teu PC, sempre atualizado</h3>
+            <p>Sem filas em servidores nem uploads lentos. Corre diretamente no teu Mac ou PC Windows e avisa-te na própria app sempre que sai uma melhoria nova.</p>
+            <span class="spec-tag mono">MAC &amp; WINDOWS</span>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- ==================== METRICS STRIP ==================== -->
-    <section class="metrics-strip container reveal">
-      <div class="metric-card" data-glow>
-        <div class="metric-num mono"><span class="counter" data-target="100">0</span><span class="accent">%</span></div>
-        <div class="metric-label">Verificações geométricas automáticas por run</div>
-      </div>
-      <div class="metric-card" data-glow>
-        <div class="metric-num mono"><span class="counter" data-target="45">0</span><span class="accent">+</span></div>
-        <div class="metric-label">Módulos CAD compilados em binário nativo Cython</div>
-      </div>
-      <div class="metric-card" data-glow>
-        <div class="metric-num mono"><span class="counter" data-target="0">0</span> <span class="accent">B</span></div>
-        <div class="metric-label">De geometria ou IP enviados para servidores externos</div>
-      </div>
-      <div class="metric-card" data-glow>
-        <div class="metric-num mono"><span class="counter" data-target="4">0</span><span class="accent">×2 mm</span></div>
-        <div class="metric-label">Rasgos de respiro + canais verticais Ø5 mm integrados</div>
-      </div>
-    </section>
-
-    <!-- ==================== PIPELINE SHOWCASE ==================== -->
-    <section id="workflow" class="section container">
-      <div class="section-head reveal">
-        <span class="section-kicker mono">PIPELINE CAD-TO-MOULD</span>
-        <h2>Do ficheiro STEP ao prato da impressora em 4 passos.</h2>
-        <p>Cada etapa corre localmente com OpenCASCADE e validação automática antes de exportares uma única peça.</p>
-      </div>
-
-      <div class="pipeline-grid reveal">
-        <div class="pipeline-steps" role="tablist" aria-label="Etapas do pipeline moldgen">
-          <button type="button" class="step-item active" role="tab" aria-selected="true" data-step="0">
-            <span class="step-num mono">01</span>
-            <div class="step-body">
-              <h3>Importar peça STEP ou STL</h3>
-              <p>Análise automática de faces, volume real da peça, eixo de desmoldagem e marcação opcional de furos.</p>
-            </div>
-          </button>
-
-          <button type="button" class="step-item" role="tab" aria-selected="false" data-step="1">
-            <span class="step-num mono">02</span>
-            <div class="step-body">
-              <h3>Partição inteligente &amp; Pistão</h3>
-              <p>Split automático sem cantos frágeis, cavidade inferior reforçada e pistões superiores com folga calibrada.</p>
-            </div>
-          </button>
-
-          <button type="button" class="step-item" role="tab" aria-selected="false" data-step="2">
-            <span class="step-num mono">03</span>
-            <div class="step-body">
-              <h3>Varões DIN 9021, Respiros &amp; Aligeiramento</h3>
-              <p>Paredes mínimas &ge; 4.8 mm com assento de anilhas, canais de escoamento de resina e bolsos para poupar filamento.</p>
-            </div>
-          </button>
-
-          <button type="button" class="step-item" role="tab" aria-selected="false" data-step="3">
-            <span class="step-num mono">04</span>
-            <div class="step-body">
-              <h3>Exportar 3MF/STEP + Receita Exata</h3>
-              <p>Gera peças prontas a fatiar, relatório de validação 100/100 e gramagem exata de fibra picada, resina e endurecedor.</p>
-            </div>
-          </button>
-        </div>
-
-        <div class="pipeline-visual card-glass" data-glow>
-          <div class="pv-topbar mono">
-            <span id="pv-tag">STAGE 01 // CAD_INSPECT</span>
-            <span class="pv-status"><i class="pulse-dot"></i> AUTOMÁTICO</span>
-          </div>
-
-          <svg id="pipeline-svg" viewBox="0 0 560 360" class="pipeline-svg" role="img" aria-label="Esquema técnico do pipeline moldgen">
-            <defs>
-              <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ffb15e"/>
-                <stop offset="100%" stop-color="#e5780f"/>
-              </linearGradient>
-              <linearGradient id="carbonGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#2a2e38"/>
-                <stop offset="100%" stop-color="#14161c"/>
-              </linearGradient>
-              <pattern id="techDots" width="20" height="20" patternUnits="userSpaceOnUse">
-                <circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.08)"/>
-              </pattern>
-            </defs>
-
-            <rect width="560" height="360" fill="url(#techDots)"/>
-            <!-- Center datum axis -->
-            <line x1="280" y1="24" x2="280" y2="336" stroke="rgba(240,138,36,0.22)" stroke-dasharray="5 5"/>
-
-            <!-- Stage 0: Part silhouette & axes -->
-            <g class="svg-layer layer-0 active">
-              <rect x="130" y="110" width="300" height="140" rx="16" fill="none" stroke="rgba(255,255,255,0.14)" stroke-dasharray="6 4"/>
-              <path d="M165 190 C165 148, 200 132, 280 132 C360 132, 395 148, 395 190 L380 222 C335 232, 225 232, 180 222 Z" fill="url(#carbonGrad)" stroke="#f08a24" stroke-width="2.2"/>
-              <circle cx="220" cy="180" r="14" fill="#090a0d" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
-              <circle cx="340" cy="180" r="14" fill="#090a0d" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
-              <path d="M280 120 V68 M272 78 L280 68 L288 78" stroke="#f08a24" stroke-width="2" fill="none"/>
-              <text x="294" y="84" class="svg-mono">EIXO Z (DESMOLDAGEM)</text>
-              <text x="142" y="276" class="svg-mono">VOLANTE.STEP · 83 FACES · DETEÇÃO DE FUROS</text>
-            </g>
-
-            <!-- Stage 1: Partition & Pistons -->
-            <g class="svg-layer layer-1">
-              <!-- Base cavity -->
-              <path d="M90 190 H165 V225 H395 V190 H470 V290 H90 Z" fill="#181b22" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
-              <!-- Part inside -->
-              <path d="M168 188 H392 L380 222 H180 Z" fill="url(#amberGrad)" opacity="0.88"/>
-              <!-- Split piston left & right -->
-              <path d="M105 92 H276 V182 H172 V146 H105 Z" fill="#202531" stroke="#6ea8fe" stroke-width="2"/>
-              <path d="M284 92 H455 V146 H388 V182 H284 Z" fill="#202531" stroke="#4cc27c" stroke-width="2"/>
-              <line x1="280" y1="74" x2="280" y2="306" stroke="#f08a24" stroke-width="1.8" stroke-dasharray="4 4"/>
-              <text x="128" y="82" class="svg-mono" fill="#8cb8ff">PISTÃO A</text>
-              <text x="368" y="82" class="svg-mono" fill="#6ee09c">PISTÃO B</text>
-              <text x="146" y="318" class="svg-mono">PLANOS DE PARTIÇÃO OTIMIZADOS</text>
-            </g>
-
-            <!-- Stage 2: Bleeds, DIN 9021 tie rods, Lightening -->
-            <g class="svg-layer layer-2">
-              <rect x="92" y="176" width="376" height="114" rx="8" fill="#181b22" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
-              <rect x="172" y="176" width="216" height="46" rx="4" fill="#101217" stroke="#f08a24" stroke-width="1.6"/>
-              <!-- Lightening pockets -->
-              <rect x="114" y="238" width="68" height="36" rx="6" fill="#0b0c10" stroke="rgba(255,255,255,0.2)" stroke-dasharray="4 3"/>
-              <rect x="378" y="238" width="68" height="36" rx="6" fill="#0b0c10" stroke="rgba(255,255,255,0.2)" stroke-dasharray="4 3"/>
-              <!-- Tie rod holes with washer clearance -->
-              <circle cx="122" cy="204" r="9" fill="#090a0d" stroke="#ffb15e" stroke-width="2"/>
-              <circle cx="122" cy="204" r="16" fill="none" stroke="rgba(255,177,94,0.35)" stroke-dasharray="3 2"/>
-              <circle cx="438" cy="204" r="9" fill="#090a0d" stroke="#ffb15e" stroke-width="2"/>
-              <circle cx="438" cy="204" r="16" fill="none" stroke="rgba(255,177,94,0.35)" stroke-dasharray="3 2"/>
-              <!-- Radial & vertical bleed channels -->
-              <path d="M172 180 H92 M388 180 H468" stroke="#f08a24" stroke-width="4" stroke-linecap="round"/>
-              <path d="M280 176 V92" stroke="#f08a24" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
-              <rect x="148" y="92" width="264" height="72" rx="8" fill="#202531" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
-              <text x="112" y="76" class="svg-mono" fill="#ffb15e">RESPIRO VERTICAL Ø5 mm</text>
-              <text x="98" y="318" class="svg-mono">ANILHAS DIN 9021 · PAREDE ≥ 4.8 mm · ALIGEIRAMENTO</text>
-            </g>
-
-            <!-- Stage 3: Export & Recipe -->
-            <g class="svg-layer layer-3">
-              <rect x="74" y="64" width="196" height="228" rx="14" fill="#161920" stroke="rgba(255,255,255,0.2)"/>
-              <rect x="290" y="64" width="196" height="228" rx="14" fill="#161920" stroke="#f08a24" stroke-width="1.8"/>
-              <text x="96" y="100" class="svg-mono" fill="#ffb15e">FICHEIROS PRONTOS</text>
-              <text x="96" y="136" class="svg-mono">▸ base_inferior.step</text>
-              <text x="96" y="166" class="svg-mono">▸ pistao_part_A.3mf</text>
-              <text x="96" y="196" class="svg-mono">▸ pistao_part_B.3mf</text>
-              <text x="96" y="226" class="svg-mono">▸ montagem_completa.step</text>
-              <rect x="96" y="246" width="152" height="26" rx="6" fill="rgba(76,194,124,0.16)" stroke="#4cc27c"/>
-              <text x="112" y="263" class="svg-mono" fill="#4cc27c">100 / 100 CHECKS OK</text>
-
-              <text x="312" y="100" class="svg-mono" fill="#ffb15e">RECEITA MOLDGEN</text>
-              <text x="312" y="142" class="svg-mono">Volume peça:  64.2 cm³</text>
-              <text x="312" y="172" class="svg-mono">Fibra 55%:    56.4 g</text>
-              <text x="312" y="202" class="svg-mono">Resina (+12%): 43.1 g</text>
-              <text x="312" y="232" class="svg-mono">Endurecedor:  12.9 g</text>
-              <rect x="312" y="246" width="152" height="26" rx="6" fill="rgba(240,138,36,0.18)" stroke="#f08a24"/>
-              <text x="330" y="263" class="svg-mono" fill="#ffb15e">PRONTO A PRENSAR</text>
-            </g>
-          </svg>
-
-          <div class="pv-caption" id="pv-caption">
-            Analisa automaticamente a geometria 3D, extrai o volume da peça e prepara os vetores de desmoldagem.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== BENTO FEATURES ==================== -->
-    <section id="features" class="section container">
-      <div class="section-head reveal">
-        <span class="section-kicker mono">ENGENHARIA APLICADA</span>
-        <h2>Pensado para prensagem real de compósitos.</h2>
-        <p>Não é apenas uma booleana numa caixa: o moldgen desenha folgas, esforços e saídas de resina para impressão 3D em PLA/PETG/ASA.</p>
-      </div>
-
-      <div class="bento-grid">
-        <article class="bento-card bento-wide reveal" data-glow>
-          <div class="bento-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-          </div>
-          <h3>Partição inteligente &amp; aligeiramento estrutural</h3>
-          <p>Divide moldes grandes em blocos encaixáveis para qualquer prato de impressora, adiciona bolsos de aligeiramento automáticos (poupando quase 1 kg de filamento num molde de volante) e evita nervuras ou micro-paredes frágeis.</p>
-        </article>
-
-        <article class="bento-card reveal" data-glow>
-          <div class="bento-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
-          </div>
-          <h3>Varões &amp; anilhas DIN 9021</h3>
-          <p>Furos para varões roscados M5 posicionados com espaço limpo para anilhas largas de plástico (Ø15 mm) e espessura mínima garantida de 4.8–5.3 mm até aos chanfros.</p>
-        </article>
-
-        <article class="bento-card reveal" data-glow>
-          <div class="bento-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-          </div>
-          <h3>Respiros de resina em excesso</h3>
-          <p>Gera canais radiais de 4×2 mm na face de partição e respiros verticais Ø5 mm com coletores superiores nas zonas fechadas, para a resina sobrante escoar sem criar bolsas.</p>
-        </article>
-
-        <article class="bento-card reveal" data-glow>
-          <div class="bento-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
-          </div>
-          <h3>Receita exata de fibra &amp; resina</h3>
-          <p>Calcula instantaneamente as gramas de fibra de carbono picada, resina epóxi e endurecedor em função do volume exato da cavidade e da fração volúmica pretendida.</p>
-        </article>
-
-        <article class="bento-card bento-wide reveal" data-glow>
-          <div class="bento-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <h3>IP protegida, offline &amp; updates automáticos</h3>
-          <p>Todos os algoritmos geométricos são compilados com Cython para código nativo (zero código-fonte Python exposto no instalador). Inclui ativação por licença offline Ed25519 com validade personalizada e atualizações em 1 clique direto na app.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==================== DOWNLOAD HUB ==================== -->
+    <!-- ==================== COMMERCIAL DOWNLOAD DATASHEET (PAPER BAND) ==================== -->
     <section id="download" class="section container">
-      <div class="section-head reveal">
-        <span class="section-kicker mono">DOWNLOAD OFICIAL</span>
-        <h2>Escolhe o teu sistema operativo.</h2>
-        <p id="release-summary">A carregar metadados da última release pública…</p>
+      <div class="section-header-row reveal-up">
+        <div>
+          <span class="kicker mono">DOWNLOAD DIRETO</span>
+          <h2>Instala e começa<br><em>a produzir hoje.</em></h2>
+        </div>
+        <p class="header-aside" id="release-summary">
+          Versão desktop completa para macOS e Windows, pronta a instalar num minuto.
+        </p>
       </div>
 
-      <div id="building-banner" class="info-banner hidden">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        <span>A primeira release pública está a ser compilada neste momento no GitHub Actions. Assim que terminar, os links diretos aparecem aqui automaticamente.</span>
-        <a href="https://github.com/goncalocmarques/mouldgen/actions" target="_blank" rel="noopener" class="mono">Ver progresso →</a>
+      <div id="building-banner" class="status-strip mono hidden">
+        <span>NOVA VERSÃO EM PREPARAÇÃO — OS INSTALADORES FICAM DISPONÍVEIS AQUI AUTOMATICAMENTE ASSIM QUE TERMINAR O EMPACOTAMENTO.</span>
+        <a href="https://github.com/goncalocmarques/mouldgen-releases/releases" target="_blank" rel="noopener">Ver releases →</a>
       </div>
 
-      <div class="download-grid reveal">
-        <!-- macOS Card -->
-        <article class="dl-card" id="card-macos" data-glow>
-          <div class="dl-top">
-            <div class="dl-os-badge">
+      <div class="datasheet reveal-up">
+        <!-- macOS Column -->
+        <article class="ds-col" id="card-macos">
+          <div class="ds-head">
+            <div class="ds-os">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.13-1.94 1-3.08-.97.04-2.14.65-2.83 1.46-.61.71-1.15 1.86-1.01 2.96 1.08.08 2.17-.53 2.84-1.34z"/></svg>
               <div>
                 <h3>macOS</h3>
-                <span class="mono">Apple Silicon · M1 / M2 / M3 / M4</span>
+                <span class="mono">Apple Silicon (M1, M2, M3, M4)</span>
               </div>
             </div>
-            <span class="rec-tag hidden" id="rec-macos">Recomendado para este Mac</span>
+            <span class="rec-badge mono hidden" id="rec-macos">O TEU SISTEMA</span>
           </div>
 
-          <p class="dl-desc">Imagem <code>.dmg</code> pronta a arrastar para a pasta Aplicações. Inclui Python 3.12, OpenCASCADE, CadQuery e WebView nativo sem dependências externas.</p>
+          <p class="ds-desc">
+            Arrasta para a pasta Aplicações e abre. Tudo o que precisas para gerar moldes em 3D já vem incluído no instalador.
+          </p>
 
-          <div class="dl-meta mono">
-            <span id="mac-filename">moldgen-macOS-arm64.dmg</span>
-            <span id="mac-size">— MB</span>
-          </div>
+          <dl class="ds-specs mono">
+            <div><dt>FORMATO</dt><dd id="mac-filename">moldgen-macOS-arm64.dmg</dd></div>
+            <div><dt>VERSÃO</dt><dd id="mac-ver">Mais recente</dd></div>
+            <div><dt>TAMANHO</dt><dd id="mac-size">—</dd></div>
+          </dl>
 
-          <div class="dl-actions">
-            <a id="mac-download-btn" href="https://github.com/goncalocmarques/mouldgen-releases/releases/latest" class="btn btn-primary btn-full shine">
-              Descarregar para macOS (.dmg)
-            </a>
-          </div>
-
-          <div class="sha-row mono">
-            <span class="sha-label">SHA-256:</span>
-            <code id="mac-sha">Disponível após release</code>
-            <button type="button" class="copy-btn hidden" data-copy-target="mac-sha">Copiar</button>
-          </div>
+          <a id="mac-download-btn" href="https://github.com/goncalocmarques/mouldgen-releases/releases/latest" class="cta-btn cta-btn-full" data-magnetic>
+            <span>Descarregar para macOS</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+          </a>
         </article>
 
-        <!-- Windows Card -->
-        <article class="dl-card" id="card-windows" data-glow>
-          <div class="dl-top">
-            <div class="dl-os-badge">
+        <!-- Windows Column -->
+        <article class="ds-col" id="card-windows">
+          <div class="ds-head">
+            <div class="ds-os">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.3L21 2.8v8.7h-9.5V4.2ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21v8.7l-9.5-1.4v-7.3Z"/></svg>
               <div>
                 <h3>Windows</h3>
-                <span class="mono">Windows 10 / 11 · 64-bit (x64)</span>
+                <span class="mono">Windows 10 &amp; 11 (64-bit)</span>
               </div>
             </div>
-            <span class="rec-tag hidden" id="rec-windows">Recomendado para este PC</span>
+            <span class="rec-badge mono hidden" id="rec-windows">O TEU SISTEMA</span>
           </div>
 
-          <p class="dl-desc">Instalador <code>Setup.exe</code> (Inno Setup 6) por utilizador — sem permissões de administrador, com atalho no Menu Iniciar e atualização silenciosa automática.</p>
+          <p class="ds-desc">
+            Instalador rápido em poucos cliques, sem precisar de conta de administrador e com atualizações automáticas integradas.
+          </p>
 
-          <div class="dl-meta mono">
-            <span id="win-filename">moldgen-Windows-x64-Setup.exe</span>
-            <span id="win-size">— MB</span>
-          </div>
+          <dl class="ds-specs mono">
+            <div><dt>FORMATO</dt><dd id="win-filename">moldgen-Windows-x64-Setup.exe</dd></div>
+            <div><dt>VERSÃO</dt><dd id="win-ver">Mais recente</dd></div>
+            <div><dt>TAMANHO</dt><dd id="win-size">—</dd></div>
+          </dl>
 
-          <div class="dl-actions">
-            <a id="win-download-btn" href="https://github.com/goncalocmarques/mouldgen-releases/releases/latest" class="btn btn-primary btn-full shine">
-              Descarregar para Windows (.exe)
-            </a>
-          </div>
-
-          <div class="sha-row mono">
-            <span class="sha-label">SHA-256:</span>
-            <code id="win-sha">Disponível após release</code>
-            <button type="button" class="copy-btn hidden" data-copy-target="win-sha">Copiar</button>
-          </div>
+          <a id="win-download-btn" href="https://github.com/goncalocmarques/mouldgen-releases/releases/latest" class="cta-btn cta-btn-full" data-magnetic>
+            <span>Descarregar para Windows</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+          </a>
         </article>
       </div>
 
-      <div class="release-notes-box reveal" id="release-notes-box">
-        <div class="rn-head">
-          <span class="mono" id="rn-version-tag">RELEASE NOTES</span>
-          <span class="mono" id="rn-date"></span>
+      <!-- Concise 3-step quick start -->
+      <div class="quickstart reveal-up">
+        <div class="qs-step">
+          <span class="mono qs-n">01</span>
+          <div>
+            <strong>Instala em segundos</strong>
+            <p>Arrasta para Aplicações no Mac ou executa o <code>Setup.exe</code> no Windows.</p>
+          </div>
         </div>
-        <p id="rn-body">Assim que uma nova versão é publicada no repositório, as notas de lançamento e os hashes de verificação surgem aqui automaticamente.</p>
-      </div>
-    </section>
-
-    <!-- ==================== INSTALL GUIDE ==================== -->
-    <section id="install" class="section container">
-      <div class="section-head reveal">
-        <span class="section-kicker mono">PRIMEIRA EXECUÇÃO</span>
-        <h2>Instalado e pronto em 30 segundos.</h2>
-        <p>Como a app ainda não usa certificado pago da Apple/Microsoft, o primeiro arranque pede uma confirmação simples do sistema.</p>
-      </div>
-
-      <div class="install-panel card-glass reveal" data-glow>
-        <div class="install-tabs" role="tablist" aria-label="Guia de instalação por sistema">
-          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-os-tab="macos">macOS (Apple Silicon)</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-os-tab="windows">Windows 10 / 11</button>
+        <div class="qs-step">
+          <span class="mono qs-n">02</span>
+          <div>
+            <strong>Carrega o teu STEP ou STL</strong>
+            <p>Pré-visualiza as faces, escolhe a orientação e lança a geração do molde.</p>
+          </div>
         </div>
-
-        <div class="tab-pane active" data-os-pane="macos">
-          <ol class="install-steps">
-            <li>
-              <span class="n mono">01</span>
-              <div>
-                <strong>Abre o ficheiro <code>.dmg</code> e arrasta para <code>Aplicações</code></strong>
-                <p>Duplo clique no instalador descarregado e arrasta o ícone da <strong>moldgen</strong> para a pasta Aplicações.</p>
-              </div>
-            </li>
-            <li>
-              <span class="n mono">02</span>
-              <div>
-                <strong>Primeiro arranque (Gatekeeper)</strong>
-                <p>Faz <strong>botão direito (ou Control + clique) → Abrir</strong> em cima da app. Em alternativa, se o macOS bloquear em Sequoia+, vai a <em>Definições do Sistema → Privacidade e Segurança → Abrir mesmo assim</em>.</p>
-              </div>
-            </li>
-            <li>
-              <span class="n mono">03</span>
-              <div>
-                <strong>Cola a tua chave de licença</strong>
-                <p>No arranque aparece o ecrã de ativação. Cola a tua chave <code>MOLD1…</code> e começa logo a gerar moldes.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-
-        <div class="tab-pane" data-os-pane="windows">
-          <ol class="install-steps">
-            <li>
-              <span class="n mono">01</span>
-              <div>
-                <strong>Executa o <code>moldgen-Setup.exe</code></strong>
-                <p>Instala diretamente na pasta local do utilizador (<code>%LOCALAPPDATA%\Programs\moldgen</code>) sem pedir palavra-passe de administrador.</p>
-              </div>
-            </li>
-            <li>
-              <span class="n mono">02</span>
-              <div>
-                <strong>Caso o Windows SmartScreen apareça</strong>
-                <p>Clica em <strong>Mais informações</strong> e depois em <strong>Executar mesmo assim</strong>. O WebView2 já vem integrado no Windows 10/11.</p>
-              </div>
-            </li>
-            <li>
-              <span class="n mono">03</span>
-              <div>
-                <strong>Ativa a licença &amp; recebe updates automáticos</strong>
-                <p>Cola a tua chave <code>MOLD1…</code>. Sempre que sair uma versão nova, a app avisa-te e instala o update automaticamente.</p>
-              </div>
-            </li>
-          </ol>
+        <div class="qs-step">
+          <span class="mono qs-n">03</span>
+          <div>
+            <strong>Imprime e prensa carbono</strong>
+            <p>Exporta os blocos 3MF/STEP e segue a receita exata de fibra e resina.</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer container">
-    <div class="footer-left">
-      <img src="assets/logo.png" alt="moldgen" width="24" height="24">
-      <span><strong>moldgen</strong> · Moldes de compressão para forged carbon</span>
-    </div>
-    <div class="footer-links mono">
-      <a href="https://github.com/goncalocmarques/mouldgen-releases/releases" target="_blank" rel="noopener">Releases</a>
-      <a href="https://github.com/goncalocmarques/mouldgen-releases/releases/latest/download/latest.json" target="_blank" rel="noopener">latest.json</a>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="moldgen" width="24" height="24">
+        <strong>moldgen</strong>
+        <span class="sep">/</span>
+        <span>Engenharia automática de moldes para carbono forjado</span>
+      </div>
+      <div class="footer-right mono">
+        <a href="https://github.com/goncalocmarques/mouldgen-releases/releases" target="_blank" rel="noopener">Todas as versões</a>
+        <a href="#top">Topo ↑</a>
+      </div>
     </div>
   </footer>
 
