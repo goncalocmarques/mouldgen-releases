@@ -395,15 +395,17 @@ code {
 
 .viewport-controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 10px 12px;
   padding: 12px 16px;
   border-top: 1px solid var(--border);
   background: rgba(0, 0, 0, 0.28);
 }
 
 .slider-wrap {
-  flex: 1;
+  flex: 1 1 170px;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -529,11 +531,12 @@ code {
 .svg-mono { font: 600 11px var(--mono); fill: #a1a8b5; }
 .svg-layer {
   opacity: 0;
+  visibility: hidden;
   transform: translateY(10px);
-  transition: opacity 0.38s ease, transform 0.38s ease;
+  transition: opacity 0.32s ease, transform 0.32s ease, visibility 0.32s;
   pointer-events: none;
 }
-.svg-layer.active { opacity: 1; transform: translateY(0); }
+.svg-layer.active { opacity: 1; visibility: visible; transform: translateY(0); }
 
 .pv-caption {
   padding: 14px 18px;
